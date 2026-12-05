@@ -1,0 +1,28 @@
+{
+  "name": "fasal-rakshak",
+  "version": "1.0.0",
+  "description": "FASAL RAKSHAK - offline-first mobile-first PWA for Bihar farmers (Stage 01 Sourcing) with a zero-dependency Node.js backend, REST API and a mock database.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "agriculture",
+    "bihar",
+    "farmers",
+    "pwa",
+    "offline-first",
+    "rest-api",
+    "mock-database",
+    "voice-assistant"
+  ],
+  "author": "Ayush Kumar",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

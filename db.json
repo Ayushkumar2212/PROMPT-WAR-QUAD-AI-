@@ -1,0 +1,422 @@
+{
+  "meta": {
+    "app": "FASAL RAKSHAK",
+    "stage": "Stage 01 — Sourcing & Production Planning",
+    "region": "Bihar, India",
+    "version": "1.0.0",
+    "note": "Mock database for local development. The Node backend (server.js) reads and writes this file. No external database is required."
+  },
+  "districts": [
+    "Patna",
+    "Purnia",
+    "Nalanda",
+    "Rohtas",
+    "Muzaffarpur",
+    "Darbhanga",
+    "Bhagalpur",
+    "Begusarai",
+    "Saharsa",
+    "Gaya"
+  ],
+  "seasons": [
+    "Rabi",
+    "Kharif",
+    "Zaid"
+  ],
+  "blocks": {
+    "Patna": [
+      "Bihta",
+      "Danapur",
+      "Masaurhi"
+    ],
+    "Purnia": [
+      "Banmankhi",
+      "Kasba",
+      "Dhamdaha"
+    ],
+    "Nalanda": [
+      "Bihar Sharif",
+      "Rajgir",
+      "Hilsa"
+    ],
+    "Rohtas": [
+      "Dehri",
+      "Sasaram",
+      "Bikramganj"
+    ],
+    "Muzaffarpur": [
+      "Kanti",
+      "Motipur",
+      "Sahebganj"
+    ],
+    "Darbhanga": [
+      "Benipur",
+      "Baheri",
+      "Keoti"
+    ],
+    "Bhagalpur": [
+      "Sultanganj",
+      "Nathnagar",
+      "Kahalgaon"
+    ],
+    "Begusarai": [
+      "Bakhri",
+      "Teghra",
+      "Cheria Bariarpur"
+    ],
+    "Saharsa": [
+      "Kahara",
+      "Simri Bakhtiyarpur",
+      "Sonbarsa"
+    ],
+    "Gaya": [
+      "Bodh Gaya",
+      "Sherghati",
+      "Tekari"
+    ]
+  },
+  "crops": [
+    {
+      "k": "wheat",
+      "en": "Wheat",
+      "hi": "गेहूँ"
+    },
+    {
+      "k": "paddy",
+      "en": "Paddy",
+      "hi": "धान"
+    },
+    {
+      "k": "maize",
+      "en": "Maize",
+      "hi": "मक्का"
+    },
+    {
+      "k": "potato",
+      "en": "Potato",
+      "hi": "आलू"
+    },
+    {
+      "k": "makhana",
+      "en": "Makhana (Foxnut)",
+      "hi": "मखाना"
+    },
+    {
+      "k": "mustard",
+      "en": "Mustard",
+      "hi": "सरसों"
+    }
+  ],
+  "cropDb": {
+    "wheat": {
+      "seasons": [
+        "Rabi"
+      ],
+      "seeds": [
+        {
+          "n": "HD-2967 (Certified)",
+          "kg": 1.5,
+          "p": 40
+        },
+        {
+          "n": "DBW-187 (Certified)",
+          "kg": 1.5,
+          "p": 42
+        }
+      ],
+      "fert": {
+        "urea": 3.3,
+        "dap": 1.6,
+        "mop": 0.8,
+        "zinc": 0.25
+      }
+    },
+    "paddy": {
+      "seasons": [
+        "Kharif",
+        "Zaid"
+      ],
+      "seeds": [
+        {
+          "n": "Rajendra Sweta (Certified)",
+          "kg": 0.5,
+          "p": 35
+        },
+        {
+          "n": "Sahbhagi Dhan (Certified)",
+          "kg": 0.5,
+          "p": 38
+        }
+      ],
+      "fert": {
+        "urea": 2.7,
+        "dap": 1.4,
+        "mop": 0.8,
+        "zinc": 0.25
+      }
+    },
+    "maize": {
+      "seasons": [
+        "Kharif",
+        "Rabi"
+      ],
+      "seeds": [
+        {
+          "n": "Shaktiman-2 (Hybrid)",
+          "kg": 0.3,
+          "p": 250
+        },
+        {
+          "n": "DHM-117 (Hybrid)",
+          "kg": 0.3,
+          "p": 260
+        }
+      ],
+      "fert": {
+        "urea": 4.1,
+        "dap": 1.4,
+        "mop": 0.8,
+        "zinc": 0.25
+      }
+    },
+    "potato": {
+      "seasons": [
+        "Rabi"
+      ],
+      "seeds": [
+        {
+          "n": "Kufri Pukhraj (Seed Tuber)",
+          "kg": 25,
+          "p": 25
+        },
+        {
+          "n": "Kufri Ashoka (Seed Tuber)",
+          "kg": 25,
+          "p": 24
+        }
+      ],
+      "fert": {
+        "urea": 4.1,
+        "dap": 2.7,
+        "mop": 2.5,
+        "zinc": 0
+      }
+    },
+    "makhana": {
+      "seasons": [
+        "Kharif"
+      ],
+      "seeds": [
+        {
+          "n": "Swarna Vaidehi (Makhana)",
+          "kg": 2,
+          "p": 180
+        }
+      ],
+      "fert": {
+        "urea": 2,
+        "dap": 1,
+        "mop": 0.6,
+        "zinc": 0.2
+      }
+    },
+    "mustard": {
+      "seasons": [
+        "Rabi"
+      ],
+      "seeds": [
+        {
+          "n": "Pusa Bold (Certified)",
+          "kg": 0.1,
+          "p": 120
+        },
+        {
+          "n": "Rohini (Certified)",
+          "kg": 0.1,
+          "p": 125
+        }
+      ],
+      "fert": {
+        "urea": 1.6,
+        "dap": 0.8,
+        "mop": 0.8,
+        "zinc": 0.1
+      }
+    }
+  },
+  "fertMrp": {
+    "urea": 5.92,
+    "dap": 27,
+    "mop": 34,
+    "zinc": 60
+  },
+  "fertName": {
+    "urea": "Urea",
+    "dap": "DAP",
+    "mop": "MOP (Potash)",
+    "zinc": "Zinc Sulphate"
+  },
+  "blackMarkup": {
+    "urea": 1.22,
+    "dap": 1.2,
+    "mop": 1.18,
+    "zinc": 1.15
+  },
+  "seedMarkup": 1.12,
+  "sellers": [
+    {
+      "t": "BISCOUMAN Bhawan",
+      "ic": "🏢",
+      "ph": "1800-345-6222"
+    },
+    {
+      "t": "PACS Centre",
+      "ic": "🏦",
+      "ph": "0612-2217000"
+    },
+    {
+      "t": "KVK Seed Counter",
+      "ic": "🎓",
+      "ph": "0612-2225000"
+    },
+    {
+      "t": "Licensed Agri-Input Dealer",
+      "ic": "🏪",
+      "ph": "+91 90000 12345"
+    }
+  ],
+  "schemes": [
+    {
+      "id": "dbt",
+      "name": "DBT Agriculture Bihar (Farmer Registration & Input Subsidy)",
+      "desc": "Register your farm on the Bihar DBT portal to receive subsidized seeds, fertilizer and direct benefit transfers straight to your bank account.",
+      "elig": [
+        "Resident farmer of Bihar",
+        "Valid Aadhaar & mobile number",
+        "Bank account linked with Aadhaar",
+        "Land record (LPC / Rasid)"
+      ],
+      "docs": [
+        "Aadhaar Card",
+        "Bank Passbook",
+        "Mobile Number",
+        "Land Receipt (LPC)"
+      ],
+      "link": "https://dbtagriculture.bihar.gov.in/"
+    },
+    {
+      "id": "pmkisan",
+      "name": "PM-KISAN Samman Nidhi (₹6,000 / year)",
+      "desc": "The Government of India pays ₹6,000 per year in three equal instalments of ₹2,000 directly into the bank accounts of eligible small and marginal farmer families.",
+      "elig": [
+        "Small & marginal landholding farmer family",
+        "Aadhaar & bank account linked",
+        "Not an income-tax payer",
+        "Land records verified"
+      ],
+      "docs": [
+        "Aadhaar Card",
+        "Bank Passbook",
+        "Land Record",
+        "Mobile Number"
+      ],
+      "link": "https://pmkisan.gov.in/"
+    },
+    {
+      "id": "fsy",
+      "name": "Bihar Rajya Fasal Sahayata Yojana (Crop Loss Compensation)",
+      "desc": "Compensation for crop loss due to flood, drought, hailstorm or unseasonal rain. PACS/Cooperative society verifies the loss and pays compensation for up to 1 hectare.",
+      "elig": [
+        "Bihar farmer with land record",
+        "Crop loss from natural calamity",
+        "Loss reported in the notified window"
+      ],
+      "docs": [
+        "Aadhaar Card",
+        "Land Receipt (LPC)",
+        "Bank Passbook",
+        "PACS Membership"
+      ],
+      "link": "https://pacsonline.bih.nic.in/fsy/"
+    },
+    {
+      "id": "kcc",
+      "name": "Kisan Credit Card (KCC — 4% Interest Agri Loan)",
+      "desc": "Short-term credit for seeds, fertilizer and crop needs at just 4% effective interest after timely repayment, with a credit limit based on your landholding.",
+      "elig": [
+        "Farmer with cultivable land",
+        "Age 18–75 years",
+        "Good repayment track (if renewing)"
+      ],
+      "docs": [
+        "Aadhaar Card",
+        "Land Record",
+        "Passport Photo",
+        "Bank Account Details"
+      ],
+      "link": "https://www.myscheme.gov.in/schemes/kcc"
+    },
+    {
+      "id": "diesel",
+      "name": "Bihar Diesel Anudan & Seed Subsidy Scheme",
+      "desc": "Diesel subsidy for irrigation during dry spells plus subsidized certified seed distribution through PACS and cooperative societies across Bihar.",
+      "elig": [
+        "Registered Bihar farmer",
+        "Irrigation diesel purchase receipt",
+        "Land record on DBT portal"
+      ],
+      "docs": [
+        "Aadhaar Card",
+        "DBT Registration",
+        "Diesel Purchase Receipt",
+        "Bank Passbook"
+      ],
+      "link": "https://dbtagriculture.bihar.gov.in/"
+    }
+  ],
+  "scanPresets": [
+    {
+      "key": "urea",
+      "label": "45kg Neem-Coated Urea Bag",
+      "data": {
+        "product": "Neem-Coated Urea (46% N)",
+        "brand": "IFFCO",
+        "net": "45 kg",
+        "batch": "UR-2291B",
+        "expiry": "03/2028",
+        "govtMRP": 266.5,
+        "dealer": 320,
+        "unit": "bag"
+      }
+    },
+    {
+      "key": "dap",
+      "label": "50kg DAP Bag",
+      "data": {
+        "product": "DAP (18-46-0)",
+        "brand": "Coromandel Gromor",
+        "net": "50 kg",
+        "batch": "DP-7745",
+        "expiry": "08/2027",
+        "govtMRP": 1350,
+        "dealer": 1620,
+        "unit": "bag"
+      }
+    },
+    {
+      "key": "maize",
+      "label": "Certified Hybrid Maize Seed Pouch",
+      "data": {
+        "product": "Hybrid Maize Seed — Shaktiman-2",
+        "brand": "Bihar Rajya Beej Nigam",
+        "net": "4 kg",
+        "batch": "MZ-3310",
+        "expiry": "05/2027",
+        "govtMRP": 1000,
+        "dealer": 1180,
+        "unit": "pouch"
+      }
+    }
+  ],
+  "farmers": []
+}
