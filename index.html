@@ -49,8 +49,9 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 input,select,textarea{font-family:inherit;font-size:16px}
 img{max-width:100%;display:block}
 .hidden{display:none !important}
-.shell{max-width:560px;margin:0 auto;position:relative;min-height:100vh;background:var(--cream)}
+.shell{width:100%;max-width:none;margin:0 auto;position:relative;min-height:100vh;background:var(--cream)}
 .screen{position:relative;z-index:1;min-height:100vh;padding-bottom:calc(140px + var(--safe-b))}
+.kv b,.tot,.sav-amt,.counter{font-variant-numeric:tabular-nums}
 
 /* ================= SPLASH / LANDING ================= */
 #splash{
@@ -125,8 +126,8 @@ img{max-width:100%;display:block}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 /* ================= COMMON UI ================= */
-.wrap{padding:16px 16px 0;max-width:560px;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px;margin-bottom:14px}
+.wrap{padding:16px 16px 0;max-width:600px;margin:0 auto;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px;margin-bottom:14px}
 .card-title{font-size:1.06rem;font-weight:900;margin:0 0 4px;display:flex;align-items:center;gap:9px}
 .muted{color:var(--ink-soft);font-size:.9rem}
 .btn{
@@ -297,13 +298,6 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .orb-fab .mic{font-size:1.5rem;line-height:1}
 .orb-fab.listening{background:radial-gradient(circle at 36% 32%,#FCA5A5,#DC2626 46%,#7F1D1D 100%);color:#fff}
 .orb-hint{position:fixed;bottom:calc(112px + var(--safe-b));left:50%;transform:translateX(-50%);z-index:60;background:rgba(11,46,36,.9);color:#fff;font-weight:800;font-size:.72rem;padding:6px 12px;border-radius:99px;animation:rise .5s ease both}
-/* ---- Feature: one-tap demo voice pills above the orb ---- */
-.orb-pills{position:fixed;bottom:calc(152px + var(--safe-b));left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:94vw;padding:0 8px}
-.orb-pills button{
-  background:linear-gradient(135deg,#065F46,#0B6B4F);color:#FDE68A;border:1.5px solid rgba(253,224,71,.55);
-  border-radius:99px;padding:8px 12px;font-weight:800;font-size:.72rem;min-height:42px;box-shadow:var(--shadow-md);white-space:nowrap;
-}
-.orb-pills button:active{transform:scale(.95)}
 /* ---- Feature: Simulate Offline Field Mode banner ---- */
 .off-banner{display:none;align-items:flex-start;gap:10px;margin:10px 16px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:1.5px solid var(--amber);color:#7A4A05;font-weight:800;font-size:.82rem;box-shadow:var(--shadow-sm)}
 .off-banner.on{display:flex}
@@ -340,10 +334,14 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .anaj-input button{min-height:54px;border-radius:14px;padding:0 18px;font-weight:900;background:linear-gradient(135deg,#34D399,#10B981);color:#04372A}
 .anaj-close{margin-top:12px;color:rgba(255,255,255,.85);font-weight:800;font-size:.82rem;text-decoration:underline}
 .lang-detect{font-size:.72rem;font-weight:800;color:#A7F3D0;margin-bottom:8px;min-height:16px}
-.listen-row{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
-.listen-lbl{font-size:.72rem;font-weight:800;color:#A7F3D0}
-.listen-lang{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:99px;padding:7px 14px;font-weight:800;font-size:.76rem;min-height:38px}
+.listen-row{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.listen-lbl{font-size:.72rem;font-weight:800;color:#A7F3D0;width:100%}
+.listen-lang{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:99px;padding:6px 11px;font-weight:800;font-size:.74rem;min-height:36px}
 .listen-lang.on{background:linear-gradient(135deg,#34D399,#10B981);color:#04372A;border-color:transparent;box-shadow:0 6px 16px rgba(16,185,129,.4)}
+.anaj-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.anaj-controls .loop-toggle{margin-bottom:0}
+.anaj-mic-btn{background:linear-gradient(135deg,#F59E0B,#D97706);color:#3A2503;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:9px 16px;font-weight:900;font-size:.8rem;box-shadow:0 6px 16px rgba(217,119,6,.4)}
+.anaj-mic-btn.recording{background:linear-gradient(135deg,#F87171,#DC2626);color:#fff;box-shadow:0 6px 18px rgba(220,38,38,.55)}
 
 /* ================= MODALS / MISC ================= */
 .modal{position:fixed;inset:0;z-index:80;background:rgba(4,20,15,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -398,6 +396,189 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+
+/* ================= FULL-WIDTH RESPONSIVE WEBSITE MODE ================= */
+.app-layout{display:block;width:100%}
+.app-sidebar{display:block}
+.app-main{min-width:0;width:100%}
+.mod-split{display:block}
+.mod-col-side,.mod-col-main{min-width:0}
+
+@media (min-width: 760px){
+  .wrap{padding:24px 24px 0}
+  .view{padding:20px 24px 0}
+  .off-banner{margin:14px 24px 0}
+  #sellerList,#savedLists,#schemeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+  #sellerList > .card,#savedLists > .card,#schemeList > .scheme{margin-bottom:0;display:flex;flex-direction:column}
+  #schemeList > .scheme > div:last-child{margin-top:auto;padding-top:12px}
+  .vault-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .modal{align-items:center;padding:24px}
+  .modal .sheet{border-radius:22px;max-width:600px;padding:26px 26px 24px}
+}
+
+@media (min-width: 960px){
+  .screen{padding-bottom:48px}
+  /* Full-screen website splash */
+  .splash-copy{padding:36px 40px 44px}
+  .splash-copy h1{font-size:3.25rem;letter-spacing:2px}
+  .splash-copy .tagline{font-size:1.18rem;max-width:660px;margin-bottom:26px}
+  .emblem{width:154px;height:154px;top:30%}
+  .sun{width:142px;height:142px;margin-left:-71px}
+  .sky-glow{width:880px;height:520px}
+
+  /* Full-width 2-column Auth website layout */
+  #authScreen{
+    display:grid;grid-template-columns:minmax(360px,42%) 1fr;
+    min-height:100vh;padding-bottom:0;align-items:stretch;
+  }
+  #authScreen .auth-head{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:48px 40px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#053B2C 0%,#064E3B 45%,#0B6B4F 100%);
+  }
+  #authScreen .auth-head::after{
+    content:"";position:absolute;bottom:-120px;right:-100px;width:360px;height:360px;border-radius:50%;
+    background:radial-gradient(circle,rgba(253,224,71,.24),transparent 66%);pointer-events:none;
+  }
+  #authScreen .auth-head .em{width:128px;height:128px;margin-bottom:18px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.3))}
+  #authScreen .auth-head .em path[stroke="#064E3B"]{stroke:#FDE68A}
+  #authScreen .auth-head h1{color:#fff;font-size:2.35rem;letter-spacing:1.4px}
+  #authScreen .auth-head p{color:#D1FAE5;font-size:1rem;max-width:340px;margin-top:10px}
+  #authScreen .wrap{
+    max-width:720px;margin:auto;padding:42px 48px;
+  }
+
+  /* Full-width Website Top Header + Left Sidebar + Main Workspace */
+  .app-head{padding:14px 32px;min-height:68px}
+  .app-head .bm{font-size:1.15rem;gap:10px;white-space:nowrap}
+  .app-head .bm svg{width:34px;height:34px}
+  .ha{gap:10px}
+  .ha button,.ha select{min-height:42px;font-size:.84rem;padding:0 14px;white-space:nowrap}
+  .ha select{padding:0 30px 0 14px}
+  .netpill{font-size:.74rem;padding:6px 12px;white-space:nowrap}
+
+  .app-layout{
+    display:grid;
+    grid-template-columns:284px minmax(0,1fr);
+    min-height:calc(100vh - 68px);
+    align-items:start;
+  }
+  .app-sidebar{
+    background:#fff;
+    border-right:1px solid var(--line);
+    position:sticky;
+    top:68px;
+    height:calc(100vh - 68px);
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    padding:18px 16px 24px;
+  }
+  .app-sidebar .user-strip{
+    flex-wrap:wrap;
+    padding:14px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:var(--cream);
+    box-shadow:none;
+    margin-bottom:16px;
+  }
+  .app-sidebar .user-strip > div{min-width:0;flex:1}
+  .app-sidebar .user-strip .un,.app-sidebar .user-strip .us{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .app-sidebar #logoutBtn{width:100%;margin-left:0 !important;margin-top:10px;min-height:42px}
+
+  .app-sidebar .tabs{
+    flex-direction:column;
+    overflow:visible;
+    padding:0;
+    gap:8px;
+  }
+  .app-sidebar .tabs button{
+    width:100%;
+    justify-content:flex-start;
+    text-align:left;
+    min-height:50px;
+    padding:0 16px;
+    font-size:.92rem;
+    border-width:1.5px;
+    border-color:transparent;
+    background:transparent;
+    color:var(--ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .app-sidebar .tabs button:not(.on):hover{
+    background:#F4F1EA;
+    border-color:var(--line);
+  }
+  .app-sidebar .tabs button.on{
+    background:linear-gradient(135deg,var(--emerald-2),var(--emerald));
+    color:#fff;
+  }
+
+  .app-main{
+    padding:28px 36px 110px;
+    max-width:1400px;
+    margin:0 auto;
+    width:100%;
+  }
+  .off-banner{margin:0 0 20px}
+  .view{padding:0}
+  .hero-band{padding:26px 30px;margin-bottom:22px;border-radius:20px}
+  .hero-band h2{font-size:1.55rem;margin-bottom:6px}
+  .hero-band p{font-size:.96rem;max-width:740px}
+  .sec-head{font-size:1.22rem;margin:22px 0 14px}
+  .foot-note{text-align:left;padding:24px 0 0;font-size:.82rem}
+
+  /* 2-column workspace split for Planner, Scanner, and Profile */
+  .mod-split{
+    display:grid;
+    grid-template-columns:minmax(330px,400px) minmax(0,1fr);
+    gap:22px;
+    align-items:start;
+  }
+  .mod-col-side{position:sticky;top:92px}
+  .mod-col-side .card{margin-bottom:16px}
+  .mod-col-main .sec-head:first-child{margin-top:0}
+
+  /* 2-column results grids inside Planner & Scanner */
+  #plResults,#scanResults{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+    align-items:stretch;
+  }
+  #plResults > .card:only-child,#scanResults > .card,#sellerList > .card:only-child,#savedLists > .card:only-child,#vaultList > .card:only-child{grid-column:1 / -1;margin-bottom:0}
+  #plResults > .res,#scanResults > .res{margin-bottom:0;display:flex;flex-direction:column}
+  #plResults > .res .btn{margin-top:auto}
+
+  /* Sellers district bar */
+  #view-sellers > .card{max-width:440px;margin-bottom:20px}
+
+  /* Vault grid */
+  .vault-grid{grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:16px}
+
+  /* Desktop bottom-right floating Anaj Voice Dock (never blocks center content) */
+  .orb-fab{
+    left:auto;right:28px;bottom:24px;transform:none;
+    width:78px;height:78px;
+  }
+  .orb-hint{
+    left:auto;right:24px;bottom:112px;transform:none;
+    font-size:.76rem;padding:7px 14px;
+  }
+  .anaj-body{max-width:640px;padding:28px 26px 32px}
+  .toast{bottom:32px}
+}
+
+@media (min-width: 1320px){
+  .app-layout{grid-template-columns:300px minmax(0,1fr)}
+  .app-main{padding:32px 44px 110px}
+  .mod-split{grid-template-columns:420px minmax(0,1fr);gap:26px}
+  #sellerList{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  #schemeList{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 }
 </style>
 </head>
@@ -565,129 +746,148 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
       </div>
     </header>
 
-    <div class="off-banner" id="offlineBanner">
-      <span class="ic">📴</span>
-      <span><b class="t" data-i18n="off.title">Offline Field Mode Active</b><span data-i18n="off.banner">Zero internet required — serving cached Bihar Govt MRP rates, saved shopping lists, and Digital Vault offline.</span></span>
-    </div>
+    <div class="app-layout">
+      <aside class="app-sidebar">
+        <div class="user-strip">
+          <div class="udp" id="userDp">👤</div>
+          <div>
+            <div class="un" id="userName">Farmer</div>
+            <div class="us" id="userSub">—</div>
+          </div>
+          <button class="btn ghost sm" style="margin-left:auto" id="logoutBtn" data-i18n="head.logout">Logout</button>
+        </div>
 
-    <div class="user-strip">
-      <div class="udp" id="userDp">👤</div>
-      <div>
-        <div class="un" id="userName">Farmer</div>
-        <div class="us" id="userSub">—</div>
+        <nav class="tabs" id="tabs">
+          <button data-tab="planner" class="on"><span class="ic">🌱</span><span data-i18n="tab.planner">Seed &amp; Fertilizer Planner</span></button>
+          <button data-tab="scanner"><span class="ic">📷</span><span data-i18n="tab.scanner">Packet Scanner</span></button>
+          <button data-tab="sellers"><span class="ic">🏪</span><span data-i18n="tab.sellers">Trusted Sellers</span></button>
+          <button data-tab="schemes"><span class="ic">🏛️</span><span data-i18n="tab.schemes">Govt Schemes</span></button>
+          <button data-tab="profile"><span class="ic">👤</span><span data-i18n="tab.profile">Profile &amp; Vault</span></button>
+        </nav>
+      </aside>
+
+      <div class="app-main">
+        <div class="off-banner" id="offlineBanner">
+          <span class="ic">📴</span>
+          <span><b class="t" data-i18n="off.title">Offline Field Mode Active</b><span data-i18n="off.banner">Zero internet required — serving cached Bihar Govt MRP rates, saved shopping lists, and Digital Vault offline.</span></span>
+        </div>
+
+        <main id="views">
+
+          <!-- MODULE 1 -->
+          <section class="view" id="view-planner">
+            <div class="hero-band">
+              <h2 data-i18n="pl.title">🌱 Smart Seed &amp; Fertilizer Planner</h2>
+              <p data-i18n="pl.sub">Pick your field details and get exact certified seed + fertilizer quantities and cost.</p>
+            </div>
+            <div class="mod-split">
+              <div class="mod-col-side">
+                <div class="card">
+                  <label class="fld"><span data-i18n="pl.district">District (Bihar)</span><select class="inp" id="plDistrict"></select></label>
+                  <div class="two">
+                    <label class="fld"><span data-i18n="pl.season">Season</span><select class="inp" id="plSeason"></select></label>
+                    <label class="fld"><span data-i18n="pl.crop">Crop</span><select class="inp" id="plCrop"></select></label>
+                  </div>
+                  <div class="two">
+                    <label class="fld"><span data-i18n="pl.land">Land Size</span><input class="inp" id="plLand" type="number" min="0" step="0.5" value="10"></label>
+                    <label class="fld"><span data-i18n="pl.unit">Unit</span><select class="inp" id="plUnit"><option value="Kattha" data-i18n="misc.kattha">Kattha</option><option value="Bigha" data-i18n="misc.bigha">Bigha</option></select></label>
+                  </div>
+                  <button class="btn gold" id="plCalcBtn" data-i18n="pl.calc">🧮 Calculate My Plan</button>
+                </div>
+              </div>
+              <div class="mod-col-main">
+                <div id="plResults"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MODULE 2 -->
+          <section class="view hidden" id="view-scanner">
+            <div class="hero-band">
+              <h2 data-i18n="sc.title">📷 Input Packet Scanner &amp; OCR</h2>
+              <p data-i18n="sc.sub">Scan any fertilizer or seed packet to detect overcharging and fake products.</p>
+            </div>
+            <div class="mod-split">
+              <div class="mod-col-side">
+                <div class="card">
+                  <div class="btn-row">
+                    <label class="btn" style="cursor:pointer"><span data-i18n="sc.camera">📸 Open Camera</span>
+                      <input type="file" id="scanCamera" accept="image/*" capture="environment" class="hidden">
+                    </label>
+                    <label class="btn ghost" style="cursor:pointer"><span data-i18n="sc.upload">🖼️ Upload Image</span>
+                      <input type="file" id="scanFile" accept="image/*" class="hidden">
+                    </label>
+                  </div>
+                  <p class="muted" style="margin:12px 0 6px;font-weight:800" data-i18n="sc.orSample">Or try a sample packet:</p>
+                  <div class="btn-row" id="scanPresets"></div>
+                  <div id="scanMsg" class="msg hidden" style="margin-top:12px"></div>
+                </div>
+              </div>
+              <div class="mod-col-main">
+                <div id="scanResults"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MODULE 3 -->
+          <section class="view hidden" id="view-sellers">
+            <div class="hero-band">
+              <h2 data-i18n="se.title">🏪 Trusted Sellers Directory</h2>
+              <p data-i18n="se.sub">Verified BISCOUMAN Bhawans, PACS centres, KVK counters &amp; licensed dealers.</p>
+            </div>
+            <div class="card">
+              <label class="fld" style="margin:0"><span data-i18n="se.selectDistrict">Select District</span><select class="inp" id="selDistrict"></select></label>
+            </div>
+            <div id="sellerList"></div>
+            <div class="sec-head"><span class="ic">🧾</span><span data-i18n="se.savedHead">Saved Offline Shopping Lists</span></div>
+            <div id="savedLists"></div>
+          </section>
+
+          <!-- MODULE 4 -->
+          <section class="view hidden" id="view-schemes">
+            <div class="hero-band">
+              <h2 data-i18n="sn.title">🏛️ Government Agriculture Schemes</h2>
+              <p data-i18n="sn.sub">Simple steps, eligibility, documents and direct official apply links.</p>
+            </div>
+            <div id="schemeList"></div>
+          </section>
+
+          <!-- MODULE 5 -->
+          <section class="view hidden" id="view-profile">
+            <div class="hero-band">
+              <h2 data-i18n="pr.title">👤 Farmer Profile &amp; Document Vault</h2>
+              <p data-i18n="pr.sub">Your identity, farm details and important documents — stored offline on this device.</p>
+            </div>
+            <div class="mod-split">
+              <div class="mod-col-side">
+                <div class="card" id="profileCard"></div>
+                <div class="card">
+                  <div class="card-title" style="margin-bottom:10px"><span>🔐</span><span data-i18n="v.title">Digital Document Vault</span></div>
+                  <label class="fld"><span data-i18n="v.category">Document Category</span>
+                    <select class="inp" id="vaultCat">
+                      <option value="Aadhaar Card" data-i18n="v.cat.aadhaar">Aadhaar Card</option><option value="ABHA Health Card" data-i18n="v.cat.abha">ABHA Health Card</option>
+                      <option value="Land Possession Certificate (LPC / Rasid)" data-i18n="v.cat.lpc">Land Possession Certificate (LPC / Rasid)</option>
+                      <option value="KCC Passbook" data-i18n="v.cat.kcc">KCC Passbook</option><option value="Saved Input Shopping Receipt" data-i18n="v.cat.receipt">Saved Input Shopping Receipt</option>
+                    </select>
+                  </label>
+                  <label class="btn leaf" style="cursor:pointer"><span data-i18n="v.upload">📎 Upload Document to Vault</span>
+                    <input type="file" id="vaultFile" accept="image/*,application/pdf" class="hidden">
+                  </label>
+                </div>
+              </div>
+              <div class="mod-col-main">
+                <div class="sec-head"><span class="ic">🔐</span><span data-i18n="v.title">Digital Document Vault</span></div>
+                <div class="vault-grid" id="vaultList"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <p class="foot-note" data-i18n="misc.foot">FASAL RAKSHAK · Stage 01 · Data stays on your device (offline-first)</p>
       </div>
-      <button class="btn ghost sm" style="margin-left:auto" id="logoutBtn" data-i18n="head.logout">Logout</button>
     </div>
-
-    <nav class="tabs" id="tabs">
-      <button data-tab="planner" class="on"><span class="ic">🌱</span><span data-i18n="tab.planner">Seed &amp; Fertilizer Planner</span></button>
-      <button data-tab="scanner"><span class="ic">📷</span><span data-i18n="tab.scanner">Packet Scanner</span></button>
-      <button data-tab="sellers"><span class="ic">🏪</span><span data-i18n="tab.sellers">Trusted Sellers</span></button>
-      <button data-tab="schemes"><span class="ic">🏛️</span><span data-i18n="tab.schemes">Govt Schemes</span></button>
-      <button data-tab="profile"><span class="ic">👤</span><span data-i18n="tab.profile">Profile &amp; Vault</span></button>
-    </nav>
-
-    <main id="views">
-
-      <!-- MODULE 1 -->
-      <section class="view" id="view-planner">
-        <div class="hero-band">
-          <h2 data-i18n="pl.title">🌱 Smart Seed &amp; Fertilizer Planner</h2>
-          <p data-i18n="pl.sub">Pick your field details and get exact certified seed + fertilizer quantities and cost.</p>
-        </div>
-        <div class="card">
-          <label class="fld"><span data-i18n="pl.district">District (Bihar)</span><select class="inp" id="plDistrict"></select></label>
-          <div class="two">
-            <label class="fld"><span data-i18n="pl.season">Season</span><select class="inp" id="plSeason"></select></label>
-            <label class="fld"><span data-i18n="pl.crop">Crop</span><select class="inp" id="plCrop"></select></label>
-          </div>
-          <div class="two">
-            <label class="fld"><span data-i18n="pl.land">Land Size</span><input class="inp" id="plLand" type="number" min="0" step="0.5" value="10"></label>
-            <label class="fld"><span data-i18n="pl.unit">Unit</span><select class="inp" id="plUnit"><option value="Kattha" data-i18n="misc.kattha">Kattha</option><option value="Bigha" data-i18n="misc.bigha">Bigha</option></select></label>
-          </div>
-          <button class="btn gold" id="plCalcBtn" data-i18n="pl.calc">🧮 Calculate My Plan</button>
-        </div>
-        <div id="plResults"></div>
-      </section>
-
-      <!-- MODULE 2 -->
-      <section class="view hidden" id="view-scanner">
-        <div class="hero-band">
-          <h2 data-i18n="sc.title">📷 Input Packet Scanner &amp; OCR</h2>
-          <p data-i18n="sc.sub">Scan any fertilizer or seed packet to detect overcharging and fake products.</p>
-        </div>
-        <div class="card">
-          <div class="btn-row">
-            <label class="btn" style="cursor:pointer"><span data-i18n="sc.camera">📸 Open Camera</span>
-              <input type="file" id="scanCamera" accept="image/*" capture="environment" class="hidden">
-            </label>
-            <label class="btn ghost" style="cursor:pointer"><span data-i18n="sc.upload">🖼️ Upload Image</span>
-              <input type="file" id="scanFile" accept="image/*" class="hidden">
-            </label>
-          </div>
-          <p class="muted" style="margin:12px 0 6px;font-weight:800" data-i18n="sc.orSample">Or try a sample packet:</p>
-          <div class="btn-row" id="scanPresets"></div>
-          <div id="scanMsg" class="msg hidden" style="margin-top:12px"></div>
-        </div>
-        <div id="scanResults"></div>
-      </section>
-
-      <!-- MODULE 3 -->
-      <section class="view hidden" id="view-sellers">
-        <div class="hero-band">
-          <h2 data-i18n="se.title">🏪 Trusted Sellers Directory</h2>
-          <p data-i18n="se.sub">Verified BISCOUMAN Bhawans, PACS centres, KVK counters &amp; licensed dealers.</p>
-        </div>
-        <div class="card">
-          <label class="fld" style="margin:0"><span data-i18n="se.selectDistrict">Select District</span><select class="inp" id="selDistrict"></select></label>
-        </div>
-        <div id="sellerList"></div>
-        <div class="sec-head"><span class="ic">🧾</span><span data-i18n="se.savedHead">Saved Offline Shopping Lists</span></div>
-        <div id="savedLists"></div>
-      </section>
-
-      <!-- MODULE 4 -->
-      <section class="view hidden" id="view-schemes">
-        <div class="hero-band">
-          <h2 data-i18n="sn.title">🏛️ Government Agriculture Schemes</h2>
-          <p data-i18n="sn.sub">Simple steps, eligibility, documents and direct official apply links.</p>
-        </div>
-        <div id="schemeList"></div>
-      </section>
-
-      <!-- MODULE 5 -->
-      <section class="view hidden" id="view-profile">
-        <div class="hero-band">
-          <h2 data-i18n="pr.title">👤 Farmer Profile &amp; Document Vault</h2>
-          <p data-i18n="pr.sub">Your identity, farm details and important documents — stored offline on this device.</p>
-        </div>
-        <div class="card" id="profileCard"></div>
-
-        <div class="sec-head"><span class="ic">🔐</span><span data-i18n="v.title">Digital Document Vault</span></div>
-        <div class="card">
-          <label class="fld"><span data-i18n="v.category">Document Category</span>
-            <select class="inp" id="vaultCat">
-              <option value="Aadhaar Card" data-i18n="v.cat.aadhaar">Aadhaar Card</option><option value="ABHA Health Card" data-i18n="v.cat.abha">ABHA Health Card</option>
-              <option value="Land Possession Certificate (LPC / Rasid)" data-i18n="v.cat.lpc">Land Possession Certificate (LPC / Rasid)</option>
-              <option value="KCC Passbook" data-i18n="v.cat.kcc">KCC Passbook</option><option value="Saved Input Shopping Receipt" data-i18n="v.cat.receipt">Saved Input Shopping Receipt</option>
-            </select>
-          </label>
-          <label class="btn leaf" style="cursor:pointer"><span data-i18n="v.upload">📎 Upload Document to Vault</span>
-            <input type="file" id="vaultFile" accept="image/*,application/pdf" class="hidden">
-          </label>
-        </div>
-        <div class="vault-grid" id="vaultList"></div>
-      </section>
-    </main>
-
-    <p class="foot-note" data-i18n="misc.foot">FASAL RAKSHAK · Stage 01 · Data stays on your device (offline-first)</p>
 
     <!-- ANAJ VOICE ORB -->
-    <div class="orb-pills" id="orbPills">
-      <button data-demo="Plan seeds for 15 kattha wheat in Patna" data-i18n="aj.pill1">15 Kattha Wheat Plan</button>
-      <button data-demo="Check urea MRP" data-i18n="aj.pill2">Verify Urea MRP</button>
-      <button data-demo="Open my vault" data-i18n="aj.pill3">Open My Vault</button>
-    </div>
     <div class="orb-hint" id="orbHint" data-i18n="aj.hint">Tap the orb &amp; speak, or type</div>
     <button class="orb-fab" id="orbFab" aria-label="Anaj voice assistant">
       <span class="ring"></span>
@@ -701,12 +901,19 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
         <div class="wave" id="anajWave"></div>
         <div class="anaj-transcript" id="anajTranscript" data-i18n="aj.sample">Say something like “Plan seeds for 15 kattha wheat in Patna”</div>
         <div class="anaj-status" id="anajStatus" data-i18n="aj.ready">Anaj is ready</div>
-        <div class="listen-row">
-          <span class="listen-lbl" data-i18n="aj.listening">🎙️ Listening in</span>
-          <button class="listen-lang on" id="listenHi" data-listen="hi">हिन्दी</button>
-          <button class="listen-lang" id="listenEn" data-listen="en">English</button>
+        <div class="listen-row" id="anajLangRow">
+          <span class="listen-lbl" data-i18n="aj.listening">🎙️ Voice Language</span>
+          <button class="listen-lang" data-listen="en">EN</button>
+          <button class="listen-lang on" data-listen="hi">हिंदी</button>
+          <button class="listen-lang" data-listen="bho">भोजपुरी</button>
+          <button class="listen-lang" data-listen="mai">मैथिली</button>
+          <button class="listen-lang" data-listen="mag">मगही</button>
+          <button class="listen-lang" data-listen="ang">अंगिका</button>
         </div>
-        <button class="loop-toggle" id="anajLoop" data-i18n="aj.loop">🔁 Continuous hands-free listening</button>
+        <div class="anaj-controls">
+          <button class="anaj-mic-btn" id="anajMicBtn" data-i18n="aj.tapSpeak">🎙️ Tap to Speak</button>
+          <button class="loop-toggle" id="anajLoop" data-i18n="aj.loop">🔁 Continuous hands-free listening</button>
+        </div>
         <div class="chips" id="anajChips"></div>
         <div class="anaj-input">
           <input id="anajText" placeholder="Type a command…" data-i18n-ph="aj.placeholder">
@@ -735,9 +942,6 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
         <option value="bho">भोजपुरी (Bhojpuri)</option><option value="mai">मैथिली (Maithili)</option>
         <option value="mag">मगही (Magahi)</option><option value="ang">अंगिका (Angika)</option>
       </select>
-    </label>
-    <label class="fld"><span data-i18n="st.apiKey">Gemini API Key (for AI vision &amp; voice)</span>
-      <input class="inp" id="apiKeyInput" placeholder="Paste your Gemini API key">
     </label>
     <label class="fld"><span data-i18n="st.rate">Anaj Speaking Speed</span>
       <select class="inp" id="voiceRate">
@@ -875,7 +1079,7 @@ const SCAN_PRESETS = [
 
 /* ---------------- storage ---------------- */
 const LS_USERS = 'fr_users_v2', LS_SESSION = 'fr_session_v2', LS_SET = 'fr_settings_v2';
-const state = { uiLang: 'en', replyLang: 'en', listenLang: 'hi', apiKey: '', voiceRate: 1, user: null, tab: 'planner', simOffline: false, sbUrl: '', sbKey: '', sb: null };
+const state = { uiLang: 'en', replyLang: 'en', listenLang: 'en', voiceRate: 1, user: null, tab: 'planner', simOffline: false, sbUrl: '', sbKey: '', sb: null };
 const users = {
   all() { try { return JSON.parse(localStorage.getItem(LS_USERS) || '{}'); } catch (e) { return {}; } },
   save(map) { try { localStorage.setItem(LS_USERS, JSON.stringify(map)); } catch (e) {} },
@@ -894,13 +1098,13 @@ function persistUser() {
 function loadSession() {
   try { const u = JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); if (u && u.userId) state.user = u; } catch (e) {}
 }
-function saveSettings() { try { localStorage.setItem(LS_SET, JSON.stringify({ uiLang: state.uiLang, replyLang: state.replyLang, listenLang: state.listenLang, apiKey: state.apiKey, voiceRate: state.voiceRate, sbUrl: state.sbUrl, sbKey: state.sbKey })); } catch (e) {} }
+function saveSettings() { try { localStorage.setItem(LS_SET, JSON.stringify({ uiLang: state.uiLang, replyLang: state.replyLang, listenLang: state.listenLang, voiceRate: state.voiceRate, sbUrl: state.sbUrl, sbKey: state.sbKey })); } catch (e) {} }
 function loadSettings() {
   try { const s = JSON.parse(localStorage.getItem(LS_SET) || '{}');
     if (s.uiLang) state.uiLang = s.uiLang;
     if (s.replyLang) state.replyLang = s.replyLang;
     if (s.listenLang) state.listenLang = s.listenLang;
-    if (s.apiKey) state.apiKey = s.apiKey;
+    else state.listenLang = state.replyLang || 'en';
     if (s.voiceRate) state.voiceRate = s.voiceRate;
     if (s.sbUrl) state.sbUrl = s.sbUrl;
     if (s.sbKey) state.sbKey = s.sbKey;
@@ -998,6 +1202,7 @@ en: {
   'aj.noNet': 'Voice service could not connect. Check your internet, or type your command below.',
   'aj.reconnect': 'Reconnecting voice…',
   'aj.micFail': 'Mic could not start — please type your command below',
+  'aj.tapSpeak': '🎙️ Tap to Speak', 'aj.stopSpeak': '⏹️ Stop & Send', 'aj.recording': '🎙️ Recording… tap Stop & Send when done', 'aj.transcribing': '🎧 Understanding your voice…',
   'misc.foot': 'FASAL RAKSHAK · Stage 01 · Data stays on your device (offline-first)', 'misc.mask': 'MASK'
 },
 hi: {
@@ -1077,6 +1282,7 @@ hi: {
   'aj.noNet': 'आवाज़ सेवा से कनेक्ट नहीं हो पाया। इंटरनेट जाँचें, या नीचे लिखें।',
   'aj.reconnect': 'आवाज़ दोबारा जोड़ रहा हूँ…',
   'aj.micFail': 'माइक शुरू नहीं हुआ — कृपया नीचे लिखें',
+  'aj.tapSpeak': '🎙️ बोलने के लिए दबाएँ', 'aj.stopSpeak': '⏹️ रोकें और भेजें', 'aj.recording': '🎙️ रिकॉर्ड हो रहा है… बोलने के बाद रोकें दबाएँ', 'aj.transcribing': '🎧 आपकी आवाज़ समझ रहा हूँ…',
   'misc.foot': 'FASAL RAKSHAK · स्टेज 01 · डेटा आपके डिवाइस पर सुरक्षित (ऑफलाइन-फर्स्ट)', 'misc.mask': 'छिपाएँ'
 },
 bho: {
@@ -1099,7 +1305,13 @@ bho: {
   'au.mobile': 'मोबाइल नंबर * (10 अंक)', 'au.pass': 'पासवर्ड *', 'au.aadhaar': 'आधार नंबर * (12 अंक)', 'au.abha': 'आभा आईडी * (14 अंक)',
   'au.address': '🏠 पता आ खेत के जानकारी', 'au.village': 'गाँव / डाक', 'au.block': 'प्रखंड', 'au.land': 'जमीन के नाप', 'au.crop': 'मुख्य फसल',
   'au.registerBtn': 'किसान पंजीकरण करीं आ आगे बढ़ीं', 'au.uploadDp': '📷 प्रोफाइल फोटो (DP) चढ़ाईं', 'au.continue': 'लॉगिन / पंजीकरण पर जाईं',
-  'aj.listening': '🎙️ सुनत बा', 'aj.placeholder': 'कमांड लिखीं…', 'aj.send': 'भेजीं', 'aj.close': 'बंद करीं',
+  'aj.listening': '🎙️ आवाज़ भाषा', 'aj.placeholder': 'कमांड लिखीं…', 'aj.send': 'भेजीं', 'aj.close': 'बंद करीं',
+  'aj.hint': 'ऑर्ब दबाईं आ बोलीं, भा लिखीं', 'aj.loop': '🔁 लगातार हैंड्स-फ्री सुनल',
+  'aj.pill1': '15 कट्ठा गेहूँ प्लान', 'aj.pill2': 'यूरिया MRP जाँचीं', 'aj.pill3': 'हमार वॉल्ट खोलीं',
+  'aj.sample': 'कहीं जइसे “पटना में 15 कट्ठा गेहूँ के प्लान बनाव”', 'aj.ready': 'अनाज तैयार बा', 'aj.anajLang': 'अनाज के भाषा:',
+  'aj.detected': 'पहचानल:', 'aj.replyIn': 'जवाब भाषा', 'aj.listeningNow': 'अनाज सुनत बा… आपन कमांड बोलीं',
+  'aj.didntCatch': 'बुझाइल ना — कृपया फेर बोलीं', 'aj.listeningAgain': 'फेर सुनत बानी…', 'aj.thinking': 'अनाज सोचत बा…',
+  'aj.tapSpeak': '🎙️ बोले खातिर दबाईं', 'aj.stopSpeak': '⏹️ रोकीं आ भेजीं', 'aj.recording': '🎙️ रिकॉर्ड होत बा… बोलला के बाद रोकीं दबाईं', 'aj.transcribing': '🎧 रउरा आवाज़ समझत बानी…',
   'st.title': '⚙️ सेटिंग', 'st.rate': 'अनाज बोले के गति', 'st.slow': 'धीमा', 'st.normal': 'सामान्य', 'st.fast': 'तेज', 'st.uiLang': 'प्लेटफॉर्म भाषा', 'st.save': 'सेटिंग रखीं', 'st.close': 'बंद करीं',
   'misc.foot': 'FASAL RAKSHAK · स्टेज 01 · डेटा आपके डिवाइस पर सुरक्षित'
 },
@@ -1120,7 +1332,13 @@ mai: {
   'au.login': 'लॉगिन', 'au.register': 'नव किसान पंजीकरण', 'au.password': 'पासवर्ड', 'au.show': 'देखाउ', 'au.demo': '⚡ तुरंत डेमो किसान लॉगिन',
   'au.fullName': 'पूरा नाम *', 'au.age': 'उमिर (18–100)', 'au.userId': 'किसान यूजर आईडी *', 'au.village': 'गाँव / डाक', 'au.block': 'प्रखंड', 'au.land': 'जमीनक नाप', 'au.crop': 'मुख्य फसल',
   'au.registerBtn': 'किसान पंजीकरण करू आ आगाँ बढ़ू', 'au.uploadDp': '📷 प्रोफाइल फोटो (DP) अपलोड करू', 'au.continue': 'लॉगिन / पंजीकरण पर जाउ',
-  'aj.listening': '🎙️ सुनैत छी', 'aj.placeholder': 'कमांड लिखू…', 'aj.send': 'पठाउ', 'aj.close': 'बंद करू',
+  'aj.listening': '🎙️ आवाज़ भाषा', 'aj.placeholder': 'कमांड लिखू…', 'aj.send': 'पठाउ', 'aj.close': 'बंद करू',
+  'aj.hint': 'ऑर्ब दबाउ आ बाजू, वा लिखू', 'aj.loop': '🔁 लगातार हैंड्स-फ्री सुननाइ',
+  'aj.pill1': '15 कट्ठा गेहूँ योजना', 'aj.pill2': 'यूरिया MRP जाँचू', 'aj.pill3': 'हमर वॉल्ट खोलू',
+  'aj.sample': 'कहू जेना “पटना मे 15 कट्ठा गेहूँक योजना बनाउ”', 'aj.ready': 'अनाज तैयार अछि', 'aj.anajLang': 'अनाजक भाषा:',
+  'aj.detected': 'चिन्हल:', 'aj.replyIn': 'जवाब भाषा', 'aj.listeningNow': 'अनाज सुनैत अछि… अपन कमांड कहू',
+  'aj.didntCatch': 'बुझल नहि गेल — कृपया फेर कहू', 'aj.listeningAgain': 'फेर सुनैत छी…', 'aj.thinking': 'अनाज सोचैत अछि…',
+  'aj.tapSpeak': '🎙️ बजबाक लेल दबाउ', 'aj.stopSpeak': '⏹️ रोकू आ पठाउ', 'aj.recording': '🎙️ रिकॉर्ड भऽ रहल अछि… बजलाक बाद रोकू दबाउ', 'aj.transcribing': '🎧 अहाँक आवाज़ बुझैत छी…',
   'st.title': '⚙️ सेटिंग', 'st.uiLang': 'प्लेटफॉर्म भाषा', 'st.save': 'सेटिंग सहेजू', 'st.close': 'बंद करू', 'st.slow': 'धीमा', 'st.normal': 'सामान्य', 'st.fast': 'तेज',
   'misc.foot': 'FASAL RAKSHAK · स्टेज 01 · डाटा अहाँक डिवाइस पर सुरक्षित'
 },
@@ -1139,7 +1357,13 @@ mag: {
   'au.login': 'लॉगिन', 'au.register': 'नया किसान पंजीकरण', 'au.password': 'पासवर्ड', 'au.show': 'देखाईं', 'au.demo': '⚡ तुरंत डेमो किसान लॉगिन',
   'au.fullName': 'पूरा नाम *', 'au.age': 'उमिर (18–100)', 'au.userId': 'किसान यूजर आईडी *', 'au.registerBtn': 'किसान पंजीकरण करीं आ आगे बढ़ीं',
   'au.uploadDp': '📷 प्रोफाइल फोटो (DP) चढ़ाईं', 'au.continue': 'लॉगिन / पंजीकरण पर जाईं',
-  'aj.listening': '🎙️ सुनत बा', 'aj.placeholder': 'कमांड लिखीं…', 'aj.send': 'भेजीं', 'aj.close': 'बंद करीं',
+  'aj.listening': '🎙️ आवाज़ भाषा', 'aj.placeholder': 'कमांड लिखीं…', 'aj.send': 'भेजीं', 'aj.close': 'बंद करीं',
+  'aj.hint': 'ऑर्ब दबा के बोल, या लिख', 'aj.loop': '🔁 लगातार हैंड्स-फ्री सुनल',
+  'aj.pill1': '15 कट्ठा गेहूँ प्लान', 'aj.pill2': 'यूरिया MRP जाँच', 'aj.pill3': 'हमर वॉल्ट खोल',
+  'aj.sample': 'कह जइसे “पटना में 15 कट्ठा गेहूँ के प्लान बनाव”', 'aj.ready': 'अनाज तैयार हई', 'aj.anajLang': 'अनाज के भाषा:',
+  'aj.detected': 'पहचानल:', 'aj.replyIn': 'जवाब भाषा', 'aj.listeningNow': 'अनाज सुन रहल हई… आपन कमांड बोल',
+  'aj.didntCatch': 'समझ में ना आइल — फेर से बोल', 'aj.listeningAgain': 'फेर सुनत हईं…', 'aj.thinking': 'अनाज सोच रहल हई…',
+  'aj.tapSpeak': '🎙️ बोले ला दबा', 'aj.stopSpeak': '⏹️ रोक आ भेज', 'aj.recording': '🎙️ रिकॉर्ड हो रहल हई… बोल के रोक दबा', 'aj.transcribing': '🎧 तोहर आवाज़ समझत हईं…',
   'st.title': '⚙️ सेटिंग', 'st.uiLang': 'प्लेटफॉर्म भाषा', 'st.save': 'सेटिंग रखीं', 'st.close': 'बंद करीं',
   'misc.foot': 'FASAL RAKSHAK · स्टेज 01 · डेटा आपन डिवाइस पर सुरक्षित'
 },
@@ -1158,7 +1382,13 @@ ang: {
   'au.login': 'लॉगिन', 'au.register': 'नया किसान पंजीकरण', 'au.password': 'पासवर्ड', 'au.show': 'देखै', 'au.demo': '⚡ तुरंत डेमो किसान लॉगिन',
   'au.fullName': 'पूरा नाम *', 'au.age': 'उमिर (18–100)', 'au.userId': 'किसान यूजर आईडी *', 'au.registerBtn': 'किसान पंजीकरण करै आ आगू बढ़ै',
   'au.uploadDp': '📷 प्रोफाइल फोटो (DP) चढ़ै', 'au.continue': 'लॉगिन / पंजीकरण पर जाए',
-  'aj.listening': '🎙️ सुनै छै', 'aj.placeholder': 'कमांड लिखै…', 'aj.send': 'भेजै', 'aj.close': 'बंद करै',
+  'aj.listening': '🎙️ आवाज़ भाषा', 'aj.placeholder': 'कमांड लिखै…', 'aj.send': 'भेजै', 'aj.close': 'बंद करै',
+  'aj.hint': 'ऑर्ब दबा के बोलै, या लिखै', 'aj.loop': '🔁 लगातार हैंड्स-फ्री सुनै',
+  'aj.pill1': '15 कट्ठा गेहूँ प्लान', 'aj.pill2': 'यूरिया MRP जाँचै', 'aj.pill3': 'हमर वॉल्ट खोलै',
+  'aj.sample': 'कहै जइसे “पटना में 15 कट्ठा गेहूँ के प्लान बनै”', 'aj.ready': 'अनाज तैयार छै', 'aj.anajLang': 'अनाज के भाषा:',
+  'aj.detected': 'पहचानल:', 'aj.replyIn': 'जवाब भाषा', 'aj.listeningNow': 'अनाज सुनै छै… अपन कमांड बोलै',
+  'aj.didntCatch': 'समझ नै ऐलै — फेर बोलै', 'aj.listeningAgain': 'फेर सुनै छी…', 'aj.thinking': 'अनाज सोचै छै…',
+  'aj.tapSpeak': '🎙️ बोलै लेल दबा', 'aj.stopSpeak': '⏹️ रोकै आ भेजै', 'aj.recording': '🎙️ रिकॉर्ड होय छै… बोलला बाद रोकै दबा', 'aj.transcribing': '🎧 अहाँक आवाज़ समझै छी…',
   'st.title': '⚙️ सेटिंग', 'st.uiLang': 'प्लेटफॉर्म भाषा', 'st.save': 'सेटिंग रखै', 'st.close': 'बंद करै',
   'misc.foot': 'FASAL RAKSHAK · स्टेज 01 · डेटा अपने डिवाइस पर सुरक्षित'
 }
@@ -1175,56 +1405,174 @@ function applyI18n() {
   document.documentElement.lang = (state.uiLang && state.uiLang !== 'en') ? 'hi' : 'en';
 }
 const LANG_MARKERS = {
-  bho: ['बा', 'बानी', 'रउरा', 'कइसे', 'गइल', 'भउजी', 'हमरा', 'करेनी', 'देखाद'],
-  mai: ['अछि', 'अहाँ', 'करब', 'भेल', 'देल', 'हमर', 'कहलन्हि', 'छी'],
-  mag: ['हई', 'होई', 'भेलै', 'करी', 'देखी', 'अहाँ', 'करबै'],
-  ang: ['हम्में', 'करैछ', 'भेलै', 'अछि', 'छै']
+  bho: ['बा', 'बानी', 'रउरा', 'कइसे', 'गइल', 'भउजी', 'हमरा', 'करेनी', 'देखाद', 'खातिर', 'बाटे', 'कवन', 'बनाव', 'खोलीं', 'बताईं', 'हमार', 'raura', 'baani', 'kaise ba', 'khatir', 'kholi', 'batai'],
+  mai: ['अछि', 'अहाँ', 'करब', 'भेल', 'देल', 'हमर', 'कहलन्हि', 'छी', 'करू', 'देखू', 'बताउ', 'खोलू', 'पठाउ', 'कोन', 'जेना', 'ahaan', 'achhi', 'kahu', 'kholu', 'batau'],
+  mag: ['हई', 'होई', 'भेलै', 'करी', 'देखी', 'करबै', 'तोहर', 'रहल हई', 'केतना', 'बना दे', 'खोल दे', 'tohar', 'rhal hai', 'ketna', 'hamar'],
+  ang: ['हम्में', 'करैछ', 'भेलै', 'छै', 'करै', 'सुनै', 'खोलै', 'देखै', 'बनै', 'भेजै', 'नै', 'chhai', 'hamme', 'karai']
 };
-function detectLang(text) {
-  const s = String(text || '');
+const HINGLISH_MARKERS = [
+  'gehu', 'gehun', 'dhan', 'makka', 'aalu', 'sarson', 'beej', 'khad', 'kattha', 'katha', 'bigha',
+  'kholo', 'batao', 'banao', 'karo', 'kardo', 'kar do', 'dikhao', 'mera', 'meri', 'hamara', 'apna',
+  'yojana', 'dukan', 'dukaan', 'zameen', 'jameen', 'khet', 'fasal', 'zila', 'kitna', 'kitni',
+  'kaise', 'kya', 'namaste', 'pranam', 'madad', 'bolo', 'badlo', 'daam', 'bhaav', 'sarkari', 'kagaz'
+];
+function detectLang(text, preferred) {
+  const pref = (preferred && LANG_NAME[preferred]) ? preferred : (state.replyLang || state.uiLang || 'en');
+  const s = String(text || '').trim();
+  const low = s.toLowerCase();
+  if (!s) return pref;
   const dev = (s.match(/[\u0900-\u097F]/g) || []).length;
   const lat = (s.match(/[A-Za-z]/g) || []).length;
-  if (lat > dev) return 'en';
-  if (!dev) return 'en';
-  let best = 'hi', bestScore = 0;
+
+  let best = '', bestScore = 0;
   Object.keys(LANG_MARKERS).forEach(k => {
     let sc = 0;
-    LANG_MARKERS[k].forEach(w => { if (s.indexOf(w) >= 0) sc++; });
+    LANG_MARKERS[k].forEach(w => { if (low.indexOf(w) >= 0) sc++; });
     if (sc > bestScore) { bestScore = sc; best = k; }
   });
-  return bestScore > 0 ? best : 'hi';
+  if (bestScore >= 1) return best;
+
+  if (dev > 0 && dev >= lat) {
+    /* Web Speech API (hi-IN) often transcribes Bhojpuri/Maithili/Magahi/Angika into standard Hindi spelling.
+       Honour the user's selected Bihar dialect if one is active. */
+    if (pref === 'bho' || pref === 'mai' || pref === 'mag' || pref === 'ang') return pref;
+    return 'hi';
+  }
+
+  const hasHinglish = HINGLISH_MARKERS.some(w => low.indexOf(w) >= 0);
+  if (hasHinglish) {
+    return (pref !== 'en') ? pref : 'hi';
+  }
+  if (lat > 0) return 'en';
+  return pref;
 }
 
-/* ---------------- speech ---------------- */
-let speaking = false, listening = false, recog = null, afterSpeakHook = null, speakToken = 0;
+/* ---------------- speech (Gemini TTS + Browser SpeechSynthesis + Voice Recognition + Audio Record fallback) ---------------- */
+let speaking = false, listening = false, recording = false;
+let recog = null, mediaRec = null, mediaStream = null, recChunks = [];
+let afterSpeakHook = null, speakToken = 0, activeAudio = null, ttsAbort = null;
+let cachedVoices = [];
+
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return;
+  try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) { cachedVoices = []; }
+}
+if ('speechSynthesis' in window) {
+  refreshVoices();
+  try { window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (e) {}
+}
+function pickBrowserVoice(lang) {
+  refreshVoices();
+  if (!cachedVoices.length) return null;
+  const isEn = (lang === 'en');
+  const prefs = isEn
+    ? ['en-in', 'en-gb', 'en-us', 'en']
+    : ['hi-in', 'hi', 'mr-in', 'bn-in', 'en-in'];
+  for (let i = 0; i < prefs.length; i++) {
+    const p = prefs[i];
+    const hit = cachedVoices.find(v => String(v.lang || '').toLowerCase() === p) ||
+                cachedVoices.find(v => String(v.lang || '').toLowerCase().indexOf(p) === 0);
+    if (hit) return hit;
+  }
+  return null;
+}
 function runAfterSpeak() { const h = afterSpeakHook; afterSpeakHook = null; if (typeof h === 'function') h(); }
-function speak(text, lang) {
-  const clean = String(text == null ? '' : text).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim();
-  if (!clean || !('speechSynthesis' in window)) { runAfterSpeak(); return; }
-  const my = ++speakToken;
-  let fired = false;
-  const done = function () { if (fired || my !== speakToken) return; fired = true; speaking = false; runAfterSpeak(); };
+
+function speakWithBrowser(clean, lang, my, done) {
+  if (!('speechSynthesis' in window)) { done(); return; }
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(clean);
-    const L = lang || state.replyLang;
-    u.lang = SPEECH_LOCALE[L] || 'en-IN';
-    u.rate = parseFloat(state.voiceRate) || 1; u.pitch = 1;
+    u.lang = SPEECH_LOCALE[lang] || 'en-IN';
+    const v = pickBrowserVoice(lang);
+    if (v) u.voice = v;
+    u.rate = parseFloat(state.voiceRate) || 1;
+    u.pitch = 1;
     speaking = true;
-    u.onend = done; u.onerror = done;
+    u.onend = done;
+    u.onerror = done;
     window.speechSynthesis.speak(u);
-    /* Safety: if onend never fires (no voices / blocked), continue after an estimate. */
-    setTimeout(done, Math.min(14000, 2600 + clean.length * 95));
-  } catch (e) { speaking = false; runAfterSpeak(); }
+    /* Safety timeout if browser speechSynthesis stalls */
+    setTimeout(done, Math.min(18000, 3200 + clean.length * 110));
+  } catch (e) { done(); }
 }
-function stopSpeak() { speakToken++; try { window.speechSynthesis.cancel(); } catch (e) {} speaking = false; afterSpeakHook = null; }
+
+function speak(text, lang) {
+  const clean = String(text == null ? '' : text).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim();
+  if (!clean) { runAfterSpeak(); return; }
+  stopSpeakInternal();
+  const my = ++speakToken;
+  let fired = false;
+  const done = function () {
+    if (fired || my !== speakToken) return;
+    fired = true;
+    speaking = false;
+    activeAudio = null;
+    runAfterSpeak();
+  };
+  const L = (lang && LANG_NAME[lang]) ? lang : (state.replyLang || 'en');
+  speaking = true;
+
+  /* When online and not in simulated offline mode, use server-side Gemini TTS for natural speech in all 6 languages */
+  if (navigator.onLine && !state.simOffline) {
+    const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    ttsAbort = ctl;
+    const timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 12000) : null;
+    fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: clean, lang: L }),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error('tts_' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (my !== speakToken) return;
+      if (!j || !j.audioBase64) throw new Error('empty_tts');
+      const audio = new Audio('data:' + (j.mimeType || 'audio/wav') + ';base64,' + j.audioBase64);
+      audio.playbackRate = parseFloat(state.voiceRate) || 1;
+      activeAudio = audio;
+      audio.onended = done;
+      audio.onerror = function () {
+        if (my !== speakToken) return;
+        speakWithBrowser(clean, L, my, done);
+      };
+      const playP = audio.play();
+      if (playP && typeof playP.catch === 'function') {
+        playP.catch(function () {
+          if (my !== speakToken) return;
+          speakWithBrowser(clean, L, my, done);
+        });
+      }
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      if (my !== speakToken) return;
+      speakWithBrowser(clean, L, my, done);
+    });
+    return;
+  }
+
+  speakWithBrowser(clean, L, my, done);
+}
+
+function stopSpeakInternal() {
+  if (ttsAbort) { try { ttsAbort.abort(); } catch (e) {} ttsAbort = null; }
+  if (activeAudio) {
+    try { activeAudio.onended = null; activeAudio.onerror = null; activeAudio.pause(); activeAudio.src = ''; } catch (e) {}
+    activeAudio = null;
+  }
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  speaking = false;
+}
+function stopSpeak() { speakToken++; stopSpeakInternal(); afterSpeakHook = null; }
 function say(text) { speak(text, state.replyLang); }
 function speechSupported() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function mediaRecSupported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined'); }
+
 function startListening(onPartial, onFinal, onError, lang) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return false;
-  /* Abort any previous session cleanly, then always build a FRESH recognizer.
-     Reusing one instance with abort()->start() breaks capture in Chrome. */
   stopListening(true);
   let r;
   try { r = new SR(); } catch (e) { return false; }
@@ -1232,8 +1580,6 @@ function startListening(onPartial, onFinal, onError, lang) {
   let finalText = '', interimText = '', done = false, gotResult = false;
   const finish = function () {
     if (done) return; done = true; listening = false;
-    /* Some Chrome versions end the session before marking the transcript final —
-       so fall back to the last interim text instead of dropping what was heard. */
     const text = String(finalText || interimText || '').trim();
     if (onFinal) onFinal(text, gotResult);
   };
@@ -1261,10 +1607,24 @@ function startListening(onPartial, onFinal, onError, lang) {
   r.onend = finish;
   try { r.start(); listening = true; return true; } catch (e) { listening = false; return false; }
 }
+function stopAudioRecord(cancelOnly) {
+  if (mediaRec && mediaRec.state !== 'inactive') {
+    if (cancelOnly) { mediaRec.ondataavailable = null; mediaRec.onstop = null; }
+    try { mediaRec.stop(); } catch (e) {}
+  }
+  if (cancelOnly && mediaStream) {
+    try { mediaStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    mediaStream = null;
+  }
+  recording = false;
+  updateMicBtnUI();
+}
 function stopListening(silent) {
   const r = recog;
-  if (r) { try { r.onend = null; r.onerror = null; r.onresult = null; r.abort(); } catch (e) {} }
+  if (r) { try { r.onend = null; r.onerror = null; r.onresult = null; r.abort(); } catch (e) {} recog = null; }
   listening = false;
+  if (silent) stopAudioRecord(true);
+  updateMicBtnUI();
 }
 
 /* ---------------- select builders ---------------- */
@@ -1439,13 +1799,19 @@ function planData(district, season, crop, land, unit) {
     seedCost: r2(seedCost), fertCost: r2(fertCost), total: total,
     blackTotal: blackTotal, savings: savings, savingsPct: savingsPct };
 }
-function planSummaryText(p) {
-  const c = cropEN(p.crop);
-  return 'Plan for ' + p.land + ' ' + p.unit + ' (' + p.kattha + ' kattha) of ' + c + ' in ' + p.district + ' during ' + p.season + '. ' +
-    'Recommended certified seed: ' + p.seeds[0].n + ', ' + p.seeds[0].kg + ' kilograms, costing about ' + Math.round(p.seeds[0].cost) + ' rupees. ' +
-    'Fertilizer for the whole field: ' + p.ferts.map(f => f.name + ' ' + f.kg + ' kilograms').join(', ') + '. ' +
-    'Total input budget about ' + Math.round(p.total) + ' rupees. ' +
-    'By buying at the official subsidized rate instead of local black-market prices, you save about ' + Math.round(p.savings) + ' rupees, that is ' + p.savingsPct + ' percent on this order.';
+function planSummaryText(p, lang) {
+  const L = (lang && LANG_NAME[lang]) ? lang : (state.replyLang || state.uiLang || 'en');
+  const cEn = cropEN(p.crop), cHi = cropLabel(p.crop, L);
+  const uHi = p.unit === 'Bigha' ? 'बीघा' : 'कट्ठा';
+  const fEn = p.ferts.map(f => f.name + ' ' + f.kg + ' kilograms').join(', ');
+  const fHi = p.ferts.map(f => f.name + ' ' + f.kg + ' किलो').join(', ');
+  return R6(L,
+    'Plan for ' + p.land + ' ' + p.unit + ' of ' + cEn + ' in ' + p.district + '. Seed: ' + p.seeds[0].n + ', ' + p.seeds[0].kg + ' kilograms, costing about ' + Math.round(p.seeds[0].cost) + ' rupees. Fertilizer: ' + fEn + '. Total budget about ' + Math.round(p.total) + ' rupees. You save about ' + Math.round(p.savings) + ' rupees, that is ' + p.savingsPct + ' percent.',
+    p.district + ' में ' + p.land + ' ' + uHi + ' ' + cHi + ' का प्लान तैयार है। बीज: ' + p.seeds[0].n + ', ' + p.seeds[0].kg + ' किलो, लगभग ' + Math.round(p.seeds[0].cost) + ' रुपये। खाद: ' + fHi + '। कुल खर्च लगभग ' + Math.round(p.total) + ' रुपये। सरकारी दर पर लगभग ' + Math.round(p.savings) + ' रुपये यानी ' + p.savingsPct + ' प्रतिशत की बचत होगी।',
+    p.district + ' में ' + p.land + ' ' + uHi + ' ' + cHi + ' के प्लान तैयार बा। बीज: ' + p.seeds[0].n + ', ' + p.seeds[0].kg + ' किलो, लगभग ' + Math.round(p.seeds[0].cost) + ' रुपया। खाद: ' + fHi + '। कुल खरचा लगभग ' + Math.round(p.total) + ' रुपया। सरकारी दाम पर रउरा करीब ' + Math.round(p.savings) + ' रुपया के बचत होई।',
+    p.district + ' मे ' + p.land + ' ' + uHi + ' ' + cHi + ' क योजना तैयार अछि। बीज: ' + p.seeds[0].n + ', ' + p.seeds[0].kg + ' किलो, लगभग ' + Math.round(p.seeds[0].cost) + ' टाका। खाद: ' + fHi + '। कुल खर्च लगभग ' + Math.round(p.total) + ' टाका। सरकारी दर पर अहाँक लगभग ' + Math.round(p.savings) + ' टाका बचत होएत।',
+    p.district + ' में ' + p.land + ' ' + uHi + ' ' + cHi + ' के प्लान तैयार हई। बीज: ' + p.seeds[0].n + ', ' + p.seeds[0].kg + ' किलो, लगभग ' + Math.round(p.seeds[0].cost) + ' रुपया। खाद: ' + fHi + '। कुल खरचा लगभग ' + Math.round(p.total) + ' रुपया। सरकारी भाव पर तोहर करीब ' + Math.round(p.savings) + ' रुपया बचत होई।',
+    p.district + ' में ' + p.land + ' ' + uHi + ' ' + cHi + ' के प्लान तैयार छै। बीज: ' + p.seeds[0].n + ', ' + p.seeds[0].kg + ' किलो, लगभग ' + Math.round(p.seeds[0].cost) + ' रुपया। खाद: ' + fHi + '। कुल खर्च लगभग ' + Math.round(p.total) + ' रुपया। सरकारी दर पर अहाँके करीब ' + Math.round(p.savings) + ' रुपया बचत होय छै।');
 }
 function renderPlanner() {
   const box = $('plResults');
@@ -1505,7 +1871,13 @@ function saveShoppingList(silent) {
   persistUser();
   renderSavedLists();
   toast('Shopping list saved offline ✓');
-  if (!silent) say('Your shopping list has been saved on this device. You can open it in the Trusted Sellers section even without internet.');
+  if (!silent) say(R6(state.replyLang,
+    'Your shopping list has been saved on this device. You can open it in the Trusted Sellers section even without internet.',
+    'आपकी खरीद सूची इस डिवाइस पर सेव हो गई है। आप इसे बिना इंटरनेट भी भरोसेमंद विक्रेता सेक्शन में देख सकते हैं।',
+    'रउरा खरीद सूची ई डिवाइस पर सेव हो गइल बा। बिना इंटरनेट के भी भरोसेमंद दुकानदार वाला भाग में देख सकीं।',
+    'अहाँक खरीद सूची एहि डिवाइस पर सहेजल गेल अछि। बिना इंटरनेट सेहो विश्वासनीय विक्रेता भाग मे देख सकैत छी।',
+    'तोहर खरीद सूची ई डिवाइस पर सेव हो गेल हई। बिना इंटरनेट भी भरोसेमंद बिक्रेता भाग में देख सकै।',
+    'अहाँक खरीद सूची ई डिवाइस पर सेव होय गेल छै। बिना इंटरनेट भी भरोसेमंद बिक्रेता भाग में देख सकै छी।'));
 }
 
 /* ---------------- MODULE 2: SCANNER ---------------- */
@@ -1520,33 +1892,43 @@ function scanChecklist(data) {
     { ok: over <= 0, t: over > 0 ? T('sc.chk5no') : T('sc.chk5ok') }
   ];
 }
-function scanResultText(data) {
-  const over = data.dealer - data.govtMRP;
-  const dose = dosageForProduct(data.product);
+function scanResultText(data, lang) {
+  const L = (lang && LANG_NAME[lang]) ? lang : (state.replyLang || state.uiLang || 'en');
+  const over = Math.round(data.dealer - data.govtMRP);
+  const mrp = Math.round(data.govtMRP);
+  const dlr = Math.round(data.dealer);
+  const dose = dosageForProduct(data.product, L);
   const hasBatch = !!(data.batch && data.batch !== '—' && String(data.batch).length >= 4);
   const hasExpiry = !!(data.expiry && data.expiry !== '—');
   const authOk = hasBatch && hasExpiry;
-  return data.product + ' by ' + data.brand + ', net weight ' + data.net + '. Government MRP is ' + Math.round(data.govtMRP) + ' rupees, dealer quoted ' + Math.round(data.dealer) + ' rupees. ' +
-    (over > 0 ? 'This is an overcharge of ' + Math.round(over) + ' rupees. Please inform the dealer or helpline 1800-180-1551.' : 'Price is within the government limit.') +
-    (dose ? ' Recommended for your land: ' + dose + '.' : '') +
-    ' Price check: ' + (over > 0 ? 'overcharge alert, do not pay extra.' : 'government MRP verified, fair price.') +
-    ' Authenticity tag: ' + (authOk ? 'neem-coated government subsidized lot verified.' : 'unverified, possible expiry risk.') +
-    ' Approved for your selected Bihar district soil and season.';
+  return R6(L,
+    data.product + ' by ' + data.brand + ', net weight ' + data.net + '. Government MRP is ' + mrp + ' rupees, dealer quoted ' + dlr + ' rupees. ' + (over > 0 ? 'Overcharge alert of ' + over + ' rupees. Do not pay extra, or call helpline 1800-180-1551.' : 'Price is within the government MRP limit.') + (dose ? ' Recommended for your field: ' + dose + '.' : '') + (authOk ? ' Lot and expiry look verified.' : ' Batch or expiry looks unverified.'),
+    data.product + ', ब्रांड ' + data.brand + ', वजन ' + data.net + '। सरकारी MRP ' + mrp + ' रुपये है, दुकानदार ' + dlr + ' रुपये माँग रहा है। ' + (over > 0 ? 'यह ' + over + ' रुपये ज़्यादा वसूली है, अतिरिक्त पैसे न दें। हेल्पलाइन 1800-180-1551 पर शिकायत कर सकते हैं।' : 'दाम सरकारी MRP के अंदर और उचित है।') + (dose ? ' ' + dose + '।' : ''),
+    data.product + ', ब्रांड ' + data.brand + ', वजन ' + data.net + ' बा। सरकारी MRP ' + mrp + ' रुपया बा, दुकानदार ' + dlr + ' रुपया माँगत बा। ' + (over > 0 ? 'ई ' + over + ' रुपया बेसी वसूली बा, बेसी पइसा मत दीं।' : 'दाम सरकारी सीमा में आ सही बा।') + (dose ? ' ' + dose + '।' : ''),
+    data.product + ', ब्रांड ' + data.brand + ', वजन ' + data.net + ' अछि। सरकारी MRP ' + mrp + ' टाका अछि, दुकानदार ' + dlr + ' टाका माँगि रहल अछि। ' + (over > 0 ? 'ई ' + over + ' टाका बेसी वसूली अछि, बेसी पैसा नहि दिअ।' : 'दाम सरकारी MRP के भीतर आ उचित अछि।') + (dose ? ' ' + dose + '।' : ''),
+    data.product + ', ब्रांड ' + data.brand + ', वजन ' + data.net + ' हई। सरकारी MRP ' + mrp + ' रुपया हई, दुकानदार ' + dlr + ' रुपया माँग रहल हई। ' + (over > 0 ? 'ई ' + over + ' रुपया बेसी ले रहल हई, बेसी पैसा मत दे।' : 'दाम सरकारी सीमा में सही हई।') + (dose ? ' ' + dose + '।' : ''),
+    data.product + ', ब्रांड ' + data.brand + ', वजन ' + data.net + ' छै। सरकारी MRP ' + mrp + ' रुपया छै, दुकानदार ' + dlr + ' रुपया माँगै छै। ' + (over > 0 ? 'ई ' + over + ' रुपया बेसी वसूली छै, बेसी पैसा नै दीह।' : 'दाम सरकारी MRP के अंदर सही छै।') + (dose ? ' ' + dose + '।' : ''));
 }
-function dosageForProduct(name) {
+function dosageForProduct(name, lang) {
+  const L = (lang && LANG_NAME[lang]) ? lang : (state.replyLang || state.uiLang || 'en');
   const n = String(name).toLowerCase();
   const u = state.user || {};
   const kat = toKattha(u.land || 10, u.landUnit || 'Kattha');
   const unit = u.landUnit || 'Kattha';
+  const uHi = unit === 'Bigha' ? 'बीघा' : 'कट्ठा';
   const land = u.land || 10;
   const dose = function (kg, prodEn, prodHi) {
-    return state.uiLang === 'en'
-      ? 'about ' + kg + ' kg of ' + prodEn + ' for your ' + land + ' ' + unit + ' field'
-      : 'आपके ' + land + ' ' + unit + ' खेत के लिए लगभग ' + kg + ' किलो ' + prodHi;
+    return R6(L,
+      'about ' + kg + ' kg of ' + prodEn + ' for your ' + land + ' ' + unit + ' field',
+      'आपके ' + land + ' ' + uHi + ' खेत के लिए लगभग ' + kg + ' किलो ' + prodHi,
+      'रउरा ' + land + ' ' + uHi + ' खेत खातिर करीब ' + kg + ' किलो ' + prodHi,
+      'अहाँक ' + land + ' ' + uHi + ' खेत लेल लगभग ' + kg + ' किलो ' + prodHi,
+      'तोहर ' + land + ' ' + uHi + ' खेत ला लगभग ' + kg + ' किलो ' + prodHi,
+      'अहाँक ' + land + ' ' + uHi + ' खेत लेल करीब ' + kg + ' किलो ' + prodHi);
   };
-  if (n.indexOf('urea') >= 0) return dose(r2(3.3 * kat), 'Urea', 'यूरिया');
-  if (n.indexOf('dap') >= 0) return dose(r2(1.6 * kat), 'DAP', 'डीएपी');
-  if (n.indexOf('maize') >= 0) return dose(r2(0.3 * kat), 'this hybrid seed', 'यह हाइब्रिड बीज');
+  if (n.indexOf('urea') >= 0 || n.indexOf('यूरिया') >= 0) return dose(r2(3.3 * kat), 'Urea', 'यूरिया');
+  if (n.indexOf('dap') >= 0 || n.indexOf('डीएपी') >= 0) return dose(r2(1.6 * kat), 'DAP', 'डीएपी');
+  if (n.indexOf('maize') >= 0 || n.indexOf('मक्का') >= 0) return dose(r2(0.3 * kat), 'this hybrid seed', 'यह हाइब्रिड बीज');
   return '';
 }
 function renderScan(data, source) {
@@ -1613,54 +1995,62 @@ function scanGeneric() {
 }
 function handleScanFile(file, viaCamera) {
   if (!file) return;
-  $('scanMsg').className = 'msg'; $('scanMsg').textContent = 'Reading packet…'; $('scanMsg').classList.remove('hidden');
+  $('scanMsg').className = 'msg'; $('scanMsg').textContent = T('sc.reading'); $('scanMsg').classList.remove('hidden');
   const reader = new FileReader();
   reader.onload = function () {
     const dataUrl = reader.result;
-    if (state.apiKey && navigator.onLine && !state.simOffline) {
-      geminiVision(dataUrl).then(function (d) {
-        if (d) runScan(d, (viaCamera ? 'Camera' : 'Gallery') + ' · Gemini AI Vision');
-        else { runScan(scanGeneric(), 'Offline rule engine (AI unavailable)'); }
+    if (navigator.onLine && !state.simOffline) {
+      geminiVision(dataUrl, file.type || 'image/jpeg').then(function (d) {
+        if (d) {
+          runScan(d, (viaCamera ? 'Camera' : 'Gallery') + ' · Gemini AI Vision');
+          say(scanResultText(d, state.replyLang));
+        } else {
+          const g = scanGeneric();
+          runScan(g, 'Offline rule engine (AI unavailable)');
+          say(scanResultText(g, state.replyLang));
+        }
         $('scanMsg').classList.add('hidden');
-      }).catch(function () { runScan(scanGeneric(), 'Offline rule engine'); $('scanMsg').classList.add('hidden'); });
+      }).catch(function () {
+        const g = scanGeneric();
+        runScan(g, 'Offline rule engine');
+        $('scanMsg').classList.add('hidden');
+      });
     } else {
-      setTimeout(function () { runScan(scanGeneric(), 'Offline rule engine'); toast('Add a Gemini API key in Settings for AI vision'); }, 500);
+      setTimeout(function () {
+        const g = scanGeneric();
+        runScan(g, 'Offline rule engine');
+        say(scanResultText(g, state.replyLang));
+      }, 450);
     }
   };
   reader.readAsDataURL(file);
 }
-function geminiVision(dataUrl) {
-  const b64 = dataUrl.split(',')[1] || '';
-  const prompt = 'You are an Indian agriculture input packet OCR engine. Read this fertilizer/seed packet image and reply ONLY with a compact JSON object with keys: product, brand, net, batch, expiry, govtMRP (number, rupees), dealer (number, rupees). If a value is unknown use "-".';
-  const body = { contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: b64 } }] }] };
-  return geminiPost(body, 20000).then(function (j) {
-    const txt = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0].text;
-    if (!txt) return null;
-    const m = txt.match(/\{[\s\S]*\}/);
-    if (!m) return null;
-    const o = JSON.parse(m[0]);
-    return { product: o.product || 'Unknown input', brand: o.brand || '—', net: o.net || '—', batch: o.batch || '—', expiry: o.expiry || '—', govtMRP: Number(o.govtMRP) || 0, dealer: Number(o.dealer) || 0 };
-  }).catch(function () { return null; });
-}
-function geminiPost(body, timeoutMs) {
+function geminiVision(dataUrl, mimeType) {
   const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  const timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, timeoutMs || 15000) : null;
-  const clear = function () { if (timer) clearTimeout(timer); };
-  return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.apiKey), {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  const timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 20000) : null;
+  return fetch('/api/vision', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ imageBase64: dataUrl, mimeType: mimeType || 'image/jpeg' }),
     signal: ctl ? ctl.signal : undefined
-  }).then(function (r) { return r.json(); }).then(function (j) {
-    clear();
-    if (j && j.error) console.warn('Gemini API error:', (j.error && j.error.message) || j.error);
-    return j;
-  })
-    .catch(function () { clear(); return null; });
-}
-function geminiText(prompt) {
-  const body = { contents: [{ parts: [{ text: prompt }] }] };
-  return geminiPost(body, 15000).then(function (j) {
-    const t = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0].text;
-    return t ? String(t).trim() : '';
+  }).then(function (r) {
+    if (timer) clearTimeout(timer);
+    if (!r.ok) return null;
+    return r.json();
+  }).then(function (o) {
+    if (!o || o.error) return null;
+    return {
+      product: o.product || 'Unknown input',
+      brand: o.brand || '—',
+      net: o.net || '—',
+      batch: o.batch || '—',
+      expiry: o.expiry || '—',
+      govtMRP: Number(o.govtMRP) || 0,
+      dealer: Number(o.dealer) || 0
+    };
+  }).catch(function () {
+    if (timer) clearTimeout(timer);
+    return null;
   });
 }
 
@@ -1676,7 +2066,20 @@ function renderSellers() {
   const d = $('selDistrict').value || (state.user && state.user.district) || 'Patna';
   const list = sellersFor(d);
   const listen = T('pl.listen');
+  const L = state.replyLang || state.uiLang || 'en';
   $('sellerList').innerHTML = list.map(function (s) {
+    const stockTxt = s.stock === 'in'
+      ? R6(L, 'Stock available.', 'स्टॉक उपलब्ध है।', 'स्टॉक बाटे।', 'स्टॉक उपलब्ध अछि।', 'स्टॉक मिलत।', 'स्टॉक उपलब्ध छै।')
+      : R6(L, 'Low stock.', 'स्टॉक कम है।', 'स्टॉक कम बा।', 'स्टॉक कम अछि।', 'स्टॉक कम हइ।', 'स्टॉक कम छै।');
+    const sellerSay = R6(
+      L,
+      s.name + ', ' + s.address + '. Phone ' + s.phone + '. ' + stockTxt,
+      s.name + ', ' + s.address + '। फोन ' + s.phone + '। ' + stockTxt,
+      s.name + ', ' + s.address + '। फोन ' + s.phone + '। ' + stockTxt,
+      s.name + ', ' + s.address + '। फोन ' + s.phone + '। ' + stockTxt,
+      s.name + ', ' + s.address + '। फोन ' + s.phone + '। ' + stockTxt,
+      s.name + ', ' + s.address + '। फोन ' + s.phone + '। ' + stockTxt
+    );
     return '<div class="card seller">' +
       '<div class="ic">' + s.ic + '</div>' +
       '<div style="flex:1">' +
@@ -1685,7 +2088,7 @@ function renderSellers() {
         '<div class="ad">☎️ ' + esc(s.phone) + '</div>' +
         '<div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
           '<span class="stock ' + s.stock + '">' + esc(s.stock === 'in' ? T('se.inStock') : T('se.lowStock')) + '</span>' +
-          '<button class="listen" data-say="' + esc(s.name + ', ' + s.address + '. Phone ' + s.phone + '. Stock ' + (s.stock === 'in' ? 'available' : 'low')) + '">' + esc(listen) + '</button>' +
+          '<button class="listen" data-say="' + esc(sellerSay) + '">' + esc(listen) + '</button>' +
         '</div>' +
       '</div></div>';
   }).join('') || '<div class="card"><p class="muted">' + esc(T('se.none')) + '</p></div>';
@@ -1707,10 +2110,13 @@ function renderSavedLists() {
 /* ---------------- MODULE 4: SCHEMES ---------------- */
 function renderSchemes() {
   const listen = T('pl.listen');
+  const L = state.replyLang || state.uiLang || 'en';
   $('schemeList').innerHTML = SCHEMES.map(function (s) {
     const docs = s.docs.map(d => '<li>' + esc(d) + '</li>').join('');
     const elig = s.elig.map(e => '<li><span class="ok">✔</span><span>' + esc(e) + '</span></li>').join('');
-    const sayTxt = s.name + '. ' + s.desc + ' Eligibility: ' + s.elig.join('; ') + '. Required documents: ' + s.docs.join(', ') + '.';
+    const sayTxt = typeof schemeExplain === 'function'
+      ? schemeExplain(s, L)
+      : (s.name + '. ' + s.desc + ' Eligibility: ' + s.elig.join('; ') + '. Required documents: ' + s.docs.join(', ') + '.');
     return '<div class="scheme" id="sch-' + esc(s.id) + '">' +
       '<h3>' + esc(s.name) + '</h3>' +
       '<p class="body">' + esc(s.desc) + '</p>' +
@@ -1778,7 +2184,13 @@ function saveProfile() {
     users.upsert(u.userId, u); users.upsert(u.mobile, u); persistUser();
     renderUserStrip(); renderProfile(); renderVault();
     toast('Profile saved ✓');
-    say('Your profile has been updated and saved on this device.');
+    say(R6(state.replyLang,
+      'Your profile has been updated and saved on this device.',
+      'आपकी प्रोफाइल अपडेट होकर इस डिवाइस पर सेव हो गई है।',
+      'रउरा प्रोफाइल अपडेट होके ई डिवाइस पर सेव हो गइल बा।',
+      'अहाँक प्रोफाइल अपडेट भऽ एहि डिवाइस पर सहेजल गेल अछि।',
+      'तोहर प्रोफाइल अपडेट होके ई डिवाइस पर सेव हो गेल हई।',
+      'अहाँक प्रोफाइल अपडेट होय के ई डिवाइस पर सेव होय गेल छै।'));
   };
   if (dpFile) { const fr = new FileReader(); fr.onload = () => apply(fr.result); fr.readAsDataURL(dpFile); }
   else apply(null);
@@ -1810,7 +2222,13 @@ function addVaultDoc(file) {
     state.user.vault.unshift({ id: 'D' + nowTs(), name: file.name, cat: cat, data: fr.result, ts: nowTs() });
     users.upsert(state.user.userId, state.user); users.upsert(state.user.mobile, state.user);
     persistUser(); renderVault(); toast('Document stored in vault ✓');
-    say('The document has been saved in your digital vault.');
+    say(R6(state.replyLang,
+      'The document has been saved in your digital vault.',
+      'यह दस्तावेज़ आपके डिजिटल वॉल्ट में सुरक्षित सेव हो गया है।',
+      'ई कागज रउरा डिजिटल वॉल्ट में सुरक्षित सेव हो गइल बा।',
+      'ई दस्तावेज़ अहाँक डिजिटल वॉल्ट मे सुरक्षित सहेजल गेल अछि।',
+      'ई कागज तोहर डिजिटल वॉल्ट में सेव हो गेल हई।',
+      'ई दस्तावेज़ अहाँक डिजिटल वॉल्ट में सुरक्षित सेव होय गेल छै।'));
   };
   fr.readAsDataURL(file);
 }
@@ -1831,20 +2249,82 @@ function downloadDoc(id) {
 
 /* ---------------- ANAJ VOICE OS ---------------- */
 let anajContinuous = true, anajEmptyStreak = 0, anajHistory = [], anajNetRetry = 0;
-const CHIPS = [
-  'What can you do?',
-  'Plan seeds for 15 kattha wheat in Patna',
-  'Scan fertilizer bag',
-  'Check urea MRP',
-  'Find trusted sellers near me',
-  'Show government schemes',
-  'Tell me about PM-KISAN',
-  'What is my saved land size?',
-  'Which documents are in my vault?',
-  'Open my profile',
-  'Change language to Bhojpuri',
-  'Open settings'
-];
+const CHIPS_BY_LANG = {
+  en: [
+    'What can you do?',
+    'Plan seeds for 15 kattha wheat in Patna',
+    'Check urea MRP',
+    'Find trusted sellers in Nalanda',
+    'Tell me about PM-KISAN',
+    'What is my saved land size?',
+    'Which documents are in my vault?',
+    'Change language to Hindi',
+    'Change language to Bhojpuri'
+  ],
+  hi: [
+    'आप क्या कर सकते हैं?',
+    'पटना में 15 कट्ठा गेहूँ का प्लान बनाओ',
+    'यूरिया का सरकारी MRP जाँचो',
+    'नालंदा में भरोसेमंद दुकान दिखाओ',
+    'पीएम किसान योजना के बारे में बताओ',
+    'मेरी सेव ज़मीन कितनी है?',
+    'मेरे वॉल्ट में कौन से दस्तावेज़ हैं?',
+    'भोजपुरी में बात करो',
+    'अंग्रेज़ी में बोलो'
+  ],
+  bho: [
+    'रउरा का-का कर सकत बानी?',
+    'पटना में 15 कट्ठा गेहूँ के प्लान बनाव',
+    'यूरिया के सरकारी MRP जाँचीं',
+    'नालंदा में भरोसेमंद दुकान देखाईं',
+    'पीएम किसान योजना के बारे में बताईं',
+    'हमार सेव जमीन केतना बा?',
+    'हमार वॉल्ट खोलीं',
+    'मैथिली में बोलीं',
+    'हिंदी में बोलीं'
+  ],
+  mai: [
+    'अहाँ की-की कऽ सकैत छी?',
+    'पटना मे 15 कट्ठा गेहूँक योजना बनाउ',
+    'यूरियाक सरकारी MRP जाँचू',
+    'दरभंगा मे विश्वासनीय दुकान देखाउ',
+    'पीएम किसान योजनाक बारे मे बताउ',
+    'हमर सहेजल जमीन कतेक अछि?',
+    'हमर वॉल्ट खोलू',
+    'भोजपुरी मे बाजू',
+    'हिंदी मे बाजू'
+  ],
+  mag: [
+    'तोहर का-का कर सकै हई?',
+    'पटना में 15 कट्ठा गेहूँ के प्लान बनाव',
+    'यूरिया के सरकारी MRP जाँच',
+    'गया में भरोसेमंद दुकान दिखा',
+    'पीएम किसान योजना के बारे में बता',
+    'हमर सेव जमीन केतना हई?',
+    'हमर वॉल्ट खोल',
+    'भोजपुरी में बोल',
+    'हिंदी में बोल'
+  ],
+  ang: [
+    'अहाँ की-की करै सकै छी?',
+    'भागलपुर में 15 कट्ठा गेहूँ के प्लान बनै',
+    'यूरिया के सरकारी MRP जाँचै',
+    'भागलपुर में भरोसेमंद दुकान देखै',
+    'पीएम किसान योजना के बारे में बतै',
+    'हमर सेव जमीन केतना छै?',
+    'हमर वॉल्ट खोलै',
+    'मैथिली में बोलै',
+    'हिंदी में बोलै'
+  ]
+};
+const DEMO_CMDS = {
+  en: ['Plan seeds for 15 kattha wheat in Patna', 'Check urea MRP', 'Open my vault'],
+  hi: ['पटना में 15 कट्ठा गेहूँ का प्लान बनाओ', 'यूरिया का सरकारी MRP जाँचो', 'मेरा वॉल्ट खोलो'],
+  bho: ['पटना में 15 कट्ठा गेहूँ के प्लान बनाव', 'यूरिया के सरकारी MRP जाँचीं', 'हमार वॉल्ट खोलीं'],
+  mai: ['पटना मे 15 कट्ठा गेहूँक योजना बनाउ', 'यूरियाक सरकारी MRP जाँचू', 'हमर वॉल्ट खोलू'],
+  mag: ['पटना में 15 कट्ठा गेहूँ के प्लान बनाव', 'यूरिया के सरकारी MRP जाँच', 'हमर वॉल्ट खोल'],
+  ang: ['पटना में 15 कट्ठा गेहूँ के प्लान बनै', 'यूरिया के सरकारी MRP जाँचै', 'हमर वॉल्ट खोलै']
+};
 function buildWave() {
   const w = $('anajWave'); if (!w) return;
   let h = '';
@@ -1852,31 +2332,49 @@ function buildWave() {
   w.innerHTML = h;
 }
 function renderChips() {
-  $('anajChips').innerHTML = CHIPS.map(c => '<button data-chip="' + esc(c) + '">' + esc(c) + '</button>').join('');
+  const lang = state.replyLang || state.uiLang || 'en';
+  const list = CHIPS_BY_LANG[lang] || CHIPS_BY_LANG.en;
+  $('anajChips').innerHTML = list.map(c => '<button data-chip="' + esc(c) + '">' + esc(c) + '</button>').join('');
 }
 function anajOpen() { const o = $('anajOverlay'); return !!o && !o.classList.contains('hidden'); }
-function setAnajStatus(s) { $('anajStatus').textContent = s; }
-function showTranscript(s) { $('anajTranscript').textContent = s; }
+function setAnajStatus(s) { const el = $('anajStatus'); if (el) el.textContent = s; }
+function showTranscript(s) { const el = $('anajTranscript'); if (el) el.textContent = s; }
+function updateMicBtnUI() {
+  const btn = $('anajMicBtn'); if (!btn) return;
+  btn.classList.toggle('recording', !!(listening || recording));
+  btn.textContent = (listening || recording) ? T('aj.stopSpeak') : T('aj.tapSpeak');
+}
 function syncListenUI() {
-  const v = state.listenLang || 'hi';
-  const hi = $('listenHi'), en = $('listenEn');
-  if (hi) hi.classList.toggle('on', v === 'hi');
-  if (en) en.classList.toggle('on', v === 'en');
+  const v = state.replyLang || state.listenLang || 'en';
+  $$('#anajLangRow .listen-lang').forEach(b => {
+    b.classList.toggle('on', b.getAttribute('data-listen') === v);
+  });
+  updateMicBtnUI();
 }
 function setListenLang(v) {
-  state.listenLang = v; saveSettings(); syncListenUI();
-  toast('Anaj will listen in ' + (v === 'en' ? 'English' : 'हिन्दी (Hindi)'));
-  if (anajOpen() && !speaking) { stopListening(true); setTimeout(anajMicStart, 250); }
+  if (!LANG_NAME[v]) return;
+  state.listenLang = v;
+  state.replyLang = v;
+  saveSettings();
+  syncLangUI();
+  syncListenUI();
+  renderChips();
+  $('langDetect').textContent = T('aj.anajLang') + ' ' + LANG_NAME[v];
+  toast(LANG_NAME[v]);
+  if (anajOpen() && !speaking) {
+    stopListening(true);
+    setTimeout(anajMicStart, 220);
+  }
 }
 function greetText(lang, name) {
   const nm = name ? (' ' + name) : '';
   return R6(lang,
-    'Namaste' + nm + '! I am Anaj, your farming friend. Ask me anything — about your crop, weather, prices or schemes — or tell me to plan seeds, scan a packet, open any section or change settings.',
-    'नमस्ते' + nm + '! मैं अनाज हूँ, आपका खेती साथी दोस्त। मुझसे कुछ भी पूछिए — फसल, मौसम, भाव या योजना — या कहिए बीज-खाद का प्लान बनाओ, पैकेट स्कैन करो, कोई हिस्सा खोलो, या सेटिंग बदलो।',
-    'प्रणाम' + nm + '! हम अनाज हईं, आपका खेती साथी। हमसे कुछे घूँ पूछीं — फसल, मौसम, भाव भा योजना — भा कहीं बीज-खाद के प्लान बनाव, पैकेट स्कैन करीं, कोनो हिस्सा खोलीं।',
+    'Namaste' + nm + '! I am Anaj, your farming friend. Ask me anything — about your crop, weather, prices or schemes — or tell me to plan seeds, scan a packet, open any section or change language.',
+    'नमस्ते' + nm + '! मैं अनाज हूँ, आपका खेती साथी दोस्त। मुझसे कुछ भी पूछिए — फसल, मौसम, भाव या योजना — या कहिए बीज-खाद का प्लान बनाओ, पैकेट स्कैन करो, कोई हिस्सा खोलो, या भाषा बदलो।',
+    'प्रणाम' + nm + '! हम अनाज हईं, रउरा खेती साथी। हमसे कुछे घूँ पूछीं — फसल, मौसम, भाव भा योजना — भा कहीं बीज-खाद के प्लान बनाव, पैकेट स्कैन करीं, कोनो हिस्सा खोलीं।',
     'प्रणाम' + nm + '! हम अनाज छी, अहाँक खेती साथी। हमरा सँ किछुयो पूछू — फसल, मौसम, भाव वा योजना — वा कहू बीज-खादक योजना बनाउ, पैकेट स्कैन करू, कोनो हिस्सा खोलू।',
     'प्रणाम' + nm + '! हम अनाज हईं, तोहर खेती साथी। हमरा से कुछो पूछ — फसल, मौसम, भाव या योजना — या कह बीज-खाद के प्लान बनाव, पैकेट स्कैन कर, कोनो हिस्सा खोल।',
-    'प्रणाम' + nm + '! हम अनाज छी, अहाँक खेती साथी। हमरा सँ किछु पूछू — फसल, मौसम, भाव या योजना — कहू बीज-खादक प्लान बनाउ, पैकेट स्कैन करू, कोनो भाग खोलू।');
+    'प्रणाम' + nm + '! हम अनाज छी, अहाँक खेती साथी। हमरा सँ किछु पूछू — फसल, मौसम, भाव या योजना — कहू बीज-खादक प्लान बनै, पैकेट स्कैन करै, कोनो भाग खोलै।');
 }
 function openAnaj() {
   $('anajOverlay').classList.remove('hidden');
@@ -1892,7 +2390,6 @@ function openAnaj() {
   setAnajStatus('Anaj: ' + greet);
   $('anajLoop').classList.toggle('on', anajContinuous);
   anajEmptyStreak = 0; anajNetRetry = 0;
-  /* Welcome the farmer aloud as soon as the orb is tapped, then start listening. */
   stopListening(true); stopSpeak();
   afterSpeakHook = function () { if (anajOpen()) setTimeout(anajMicStart, 350); };
   speak(greet, state.replyLang);
@@ -1905,35 +2402,116 @@ function closeAnaj() {
 function toggleAnajLoop() {
   anajContinuous = !anajContinuous; anajEmptyStreak = 0;
   $('anajLoop').classList.toggle('on', anajContinuous);
-  if (anajContinuous && anajOpen() && !listening && !speaking) anajMicStart();
+  if (anajContinuous && anajOpen() && !listening && !recording && !speaking) anajMicStart();
 }
-function anajMicStart() {
-  if (!speechSupported()) { setAnajStatus(T('aj.notSupported')); return; }
+function startAudioRecordFallback() {
+  if (!mediaRecSupported()) {
+    setAnajStatus(T('aj.notSupported'));
+    return;
+  }
+  if (!navigator.onLine || state.simOffline) {
+    setAnajStatus(T('aj.noNet'));
+    return;
+  }
+  stopListening(true);
+  stopSpeak();
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    if (!anajOpen()) { stream.getTracks().forEach(t => t.stop()); return; }
+    mediaStream = stream;
+    recChunks = [];
+    const mime = (typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported('audio/webm'))
+      ? 'audio/webm'
+      : '';
+    mediaRec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    mediaRec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+    mediaRec.onstop = function () {
+      const usedMime = (mediaRec && mediaRec.mimeType) || 'audio/webm';
+      if (mediaStream) { try { mediaStream.getTracks().forEach(t => t.stop()); } catch (e) {} mediaStream = null; }
+      recording = false;
+      updateMicBtnUI();
+      if (!recChunks.length || !anajOpen()) return;
+      const blob = new Blob(recChunks, { type: usedMime });
+      recChunks = [];
+      setAnajStatus(T('aj.transcribing'));
+      const fr = new FileReader();
+      fr.onload = function () {
+        fetch('/api/transcribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ audioBase64: fr.result, mimeType: usedMime, lang: state.replyLang || state.listenLang || 'hi' })
+        }).then(r => r.ok ? r.json() : null).then(function (j) {
+          if (j && j.text) handleAnaj(j.text);
+          else setAnajStatus(T('aj.didntCatch'));
+        }).catch(function () { setAnajStatus(T('aj.didntCatch')); });
+      };
+      fr.readAsDataURL(blob);
+    };
+    mediaRec.start();
+    recording = true;
+    updateMicBtnUI();
+    setAnajStatus(T('aj.recording'));
+  }).catch(function () {
+    recording = false;
+    updateMicBtnUI();
+    setAnajStatus(T('aj.micBlocked'));
+  });
+}
+function toggleAnajMic() {
   if (!anajOpen()) return;
+  if (speaking) stopSpeak();
+  if (recording) {
+    stopAudioRecord(false);
+    return;
+  }
+  if (listening) {
+    try { if (recog) recog.stop(); } catch (e) { stopListening(true); }
+    return;
+  }
+  if (speechSupported()) anajMicStart(true);
+  else startAudioRecordFallback();
+}
+function anajMicStart(manual) {
+  if (!anajOpen()) return;
+  if (!speechSupported()) {
+    if (manual && mediaRecSupported() && navigator.onLine && !state.simOffline) {
+      startAudioRecordFallback();
+    } else {
+      setAnajStatus(T('aj.notSupported'));
+    }
+    return;
+  }
   setAnajStatus(T('aj.listeningNow'));
+  const listenCode = state.listenLang || state.replyLang || 'hi';
   const ok = startListening(function (partial) { if (partial) showTranscript(partial); }, function (finalText) {
+    updateMicBtnUI();
     if (finalText) { anajEmptyStreak = 0; anajNetRetry = 0; handleAnaj(finalText); return; }
     setAnajStatus(T('aj.didntCatch'));
     if (!anajContinuous || !anajOpen()) return;
     if (anajEmptyStreak < 4) { anajEmptyStreak++; setAnajStatus(T('aj.listeningAgain')); setTimeout(anajMicStart, 650); }
     else { anajEmptyStreak = 0; anajContinuous = false; $('anajLoop').classList.remove('on'); }
   }, function (err) {
+    updateMicBtnUI();
     if (err === 'permission') { setAnajStatus(T('aj.micBlocked')); return; }
     if (err === 'mic') { setAnajStatus(T('aj.noMic')); return; }
     if (err === 'network') {
-      /* Chrome's speech service throws a transient 'network' error even with good internet
-         (common right after TTS or a quick restart). Retry quietly before alarming the user. */
-      if (anajContinuous && anajOpen() && anajNetRetry < 3) {
+      if (anajContinuous && anajOpen() && anajNetRetry < 2) {
         anajNetRetry++;
         setAnajStatus(T('aj.reconnect'));
-        setTimeout(anajMicStart, 800);
+        setTimeout(anajMicStart, 750);
+        return;
+      }
+      /* Browser speech service blocked/network error — fall back cleanly to Gemini Audio Transcription */
+      if (mediaRecSupported() && navigator.onLine && !state.simOffline) {
+        startAudioRecordFallback();
         return;
       }
       setAnajStatus(T('aj.noNet'));
     }
-  }, state.listenLang);
+  }, listenCode);
+  updateMicBtnUI();
   if (!ok) {
-    if (anajContinuous && anajOpen() && anajNetRetry < 3) { anajNetRetry++; setAnajStatus(T('aj.reconnect')); setTimeout(anajMicStart, 800); }
+    if (manual && mediaRecSupported() && navigator.onLine && !state.simOffline) { startAudioRecordFallback(); return; }
+    if (anajContinuous && anajOpen() && anajNetRetry < 2) { anajNetRetry++; setAnajStatus(T('aj.reconnect')); setTimeout(anajMicStart, 750); }
     else setAnajStatus(T('aj.micFail'));
   }
 }
@@ -1941,37 +2519,39 @@ function handleAnaj(text) {
   const raw = String(text || '').trim();
   if (!raw) return;
   stopListening(true);
+  stopSpeak();
   showTranscript(raw);
   setAnajStatus(T('aj.thinking'));
   anajHistory.push({ role: 'user', text: raw });
   if (anajHistory.length > 12) anajHistory = anajHistory.slice(-12);
 
   const finish = function (reply, lang, offline, after) {
+    const finalLang = (lang && LANG_NAME[lang]) ? lang : (state.replyLang || 'en');
     anajHistory.push({ role: 'model', text: reply });
-    $('langDetect').textContent = (offline ? '⚡ Offline mode · ' : '') + T('aj.detected') + ' ' + LANG_NAME[lang] + ' · ' + T('aj.replyIn') + ' ' + LANG_NAME[lang];
+    $('langDetect').textContent = (offline ? '⚡ Offline · ' : '✨ AI · ') + T('aj.detected') + ' ' + LANG_NAME[finalLang] + ' · ' + T('aj.replyIn') + ' ' + LANG_NAME[finalLang];
     setAnajStatus('Anaj: ' + reply);
     if (typeof after === 'function') {
       afterSpeakHook = function () { after(); };
     } else if (anajContinuous && anajOpen()) {
-      afterSpeakHook = function () { if (anajContinuous && anajOpen()) setTimeout(anajMicStart, 600); };
+      afterSpeakHook = function () { if (anajContinuous && anajOpen()) setTimeout(anajMicStart, 550); };
     } else {
       afterSpeakHook = function () { setTimeout(function () { if (anajOpen()) closeAnaj(); }, 1500); };
     }
-    speak(reply, lang);
+    speak(reply, finalLang);
   };
   const runLocal = function () { const l = processCommand(raw); finish(l.reply, l.lang, true, l.after); };
 
-  if (state.apiKey && navigator.onLine && !state.simOffline) {
+  if (navigator.onLine && !state.simOffline) {
     geminiAnaj(raw).then(function (res) {
       if (res) {
-        const lang = (res.lang && LANG_NAME[res.lang]) ? res.lang : detectLang(raw);
+        const lang = (res.lang && LANG_NAME[res.lang]) ? res.lang : detectLang(raw, state.replyLang);
         const out = executeAnajAction(res.action, res.params, raw, lang, res.spoken_reply);
         finish(out.reply, out.lang || lang, false, out.after);
       } else { runLocal(); }
     }).catch(function () { runLocal(); });
   } else { runLocal(); }
 }
-/* Conversational Gemini brain: returns { spoken_reply, action, params, lang } or null. */
+/* Conversational server-side Gemini brain: returns { spoken_reply, action, params, lang } or null. */
 function geminiAnaj(raw) {
   const u = state.user || {};
   const ctx = {
@@ -1979,93 +2559,112 @@ function geminiAnaj(raw) {
     land: u.land || '', landUnit: u.landUnit || 'Kattha', crop: cropEN(u.crop), mobile: u.mobile || '',
     vaultCount: (u.vault || []).length, vaultNames: (u.vault || []).map(d => d.name).slice(0, 8),
     listsCount: (u.lists || []).length, latestList: (u.lists && u.lists[0]) ? { title: u.lists[0].title, total: Math.round(u.lists[0].total) } : null,
-    districts: DISTRICTS, crops: CROPS.map(c => c.en)
+    districts: DISTRICTS, crops: CROPS.map(c => c.en),
+    activeTab: state.tab || 'planner'
   };
-  const system = [
-    'You are "Anaj", a warm, friendly and highly intelligent voice companion for farmers in Bihar, India, living inside the "FASAL RAKSHAK" app (Stage 01: Sourcing & Production Planning). You are like a helpful younger brother/friend (dost) the farmer can talk to about anything.',
-    'Talk naturally like a caring human friend. You can answer ANY topic: farming advice, seed/fertilizer guidance, weather, soil health, crop/mandi prices, pests and diseases, government schemes, or casual conversation. When asked "why", "how" or "explain", give a clear, simple, patient explanation — never one-word answers.',
-    'Always reply in the SAME language the farmer used. Supported codes: en (English), hi (Hindi), bho (Bhojpuri), mai (Maithili), mag (Magahi), ang (Angika). If they mix languages, pick the dominant one. If they ask you to speak a different language, honour it.',
-    'Keep spoken_reply warm, simple and natural (2-4 short sentences). No markdown, no emojis, no English jargon when replying in an Indian language.',
-    'You can ALSO control the app — whenever the farmer asks to open, show, do or change something, pick the matching action and it will be done for them. Choose exactly ONE action:',
-    'NAVIGATE {section:"planner|scanner|sellers|schemes|profile"} when the farmer wants to open or see a section, or says things like "open profile", "show sellers", "khata kholo".',
-    'CALCULATE_INPUTS {crop,district,land,unit} when they want a seed/fertilizer plan or mention a crop with land size. Infer missing values from the farmer context.',
-    'TRIGGER_SCANNER {product} when they want to scan a packet or check input prices (urea, dap, seed).',
-    'UPDATE_PROFILE with {field,value} OR flat keys {name,age,district,village,block,crop,land,landUnit} when they ask to change saved details.',
-    'READ_VAULT_OR_PROFILE {what} where what=land|district|crop|age|name|list|vault|all, when they ask about their own saved data.',
-    'OPEN_SCHEME {scheme} for subsidies, KCC, PM-KISAN, loan or crop insurance. scheme=pmkisan|kcc|fsy|diesel|dbt or its name.',
-    'OPEN_SETTINGS {} when they want settings, API key, voice speed or to change the platform language globally.',
-    'SWITCH_LANG {lang} when they only want YOU to start speaking another language (en|hi|bho|mai|mag|ang).',
-    'LOGOUT {} when they want to log out of the app.',
-    'GENERAL_CHAT {} for any general question, advice or chit-chat (make NO app change).',
-    'Reply with ONLY a compact JSON object and nothing else: {"spoken_reply":"<what you say aloud>","action":"<ACTION>","params":{...},"lang":"<en|hi|bho|mai|mag|ang>"}.',
-    'Farmer context JSON: ' + JSON.stringify(ctx)
-  ].join('\n');
-  const hist = anajHistory.slice(0, -1).slice(-8).map(h => (h.role === 'user' ? 'Farmer: ' : 'Anaj: ') + h.text).join('\n');
-  const prompt = system + (hist ? ('\n\nRecent conversation:\n' + hist) : '') + '\n\nFarmer now says: "' + raw + '"\nReturn the JSON object only.';
-  return geminiText(prompt).then(function (txt) {
-    if (!txt) return null;
-    const m = txt.match(/\{[\s\S]*\}/);
-    if (!m) return null;
-    let o; try { o = JSON.parse(m[0]); } catch (e) { return null; }
-    if (!o || typeof o !== 'object') return null;
-    if (!o.spoken_reply && !o.action) return null;
-    return { spoken_reply: o.spoken_reply || '', action: String(o.action || 'GENERAL_CHAT').toUpperCase(), params: o.params || {}, lang: o.lang || '' };
+  const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 15000) : null;
+  return fetch('/api/anaj', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      text: raw,
+      preferredLang: state.replyLang || state.uiLang || 'en',
+      uiLang: state.uiLang || 'en',
+      history: anajHistory.slice(0, -1).slice(-8),
+      context: ctx
+    }),
+    signal: ctl ? ctl.signal : undefined
+  }).then(function (r) {
+    if (timer) clearTimeout(timer);
+    if (!r.ok) return null;
+    return r.json();
+  }).then(function (o) {
+    if (!o || o.error || (!o.spoken_reply && !o.action)) return null;
+    return {
+      spoken_reply: o.spoken_reply || '',
+      action: String(o.action || 'GENERAL_CHAT').toUpperCase(),
+      params: o.params || {},
+      lang: o.lang || ''
+    };
+  }).catch(function () {
+    if (timer) clearTimeout(timer);
+    return null;
   });
 }
-/* ---- action router: execute Gemini's decision, then speak naturally ---- */
+/* ---- action router: execute Gemini's decision, then speak naturally in all 6 languages ---- */
 function executeAnajAction(action, params, raw, lang, spoken) {
   const P = params || {};
   const useSpoken = function (fallback) { return (spoken && String(spoken).trim()) ? String(spoken).trim() : fallback; };
   switch (String(action || '').toUpperCase()) {
-    case 'NAVIGATE': return { reply: useSpoken(navReply(mapTab(P.section || P.tab || P.target || raw), lang)), lang: lang };
+    case 'NAVIGATE': {
+      const tab = mapTab(P.section || P.tab || P.target || raw);
+      goTab(tab);
+      if (tab === 'sellers') {
+        const d = normDistrict(P.district) || detectDistrict(raw) || (state.user && state.user.district) || 'Patna';
+        if ($('selDistrict')) { $('selDistrict').value = d; renderSellers(); }
+      }
+      return { reply: useSpoken(navReply(tab, lang)), lang: lang };
+    }
     case 'CALCULATE_INPUTS': return anajCalculate(P, raw, lang, spoken);
     case 'TRIGGER_SCANNER': return anajTriggerScanner(P, raw, lang, spoken);
     case 'UPDATE_PROFILE': return anajUpdateProfile(P, raw, lang, spoken);
     case 'READ_VAULT_OR_PROFILE': return anajReadData(P, raw, lang, spoken);
     case 'OPEN_SCHEME': return anajOpenScheme(P, raw, lang, spoken);
     case 'OPEN_SETTINGS': return anajOpenSettings(raw, lang, spoken);
-    case 'SWITCH_LANG': return anajSwitchLang(P, raw, lang);
+    case 'SWITCH_LANG': return anajSwitchLang(P, raw, lang, spoken);
     case 'LOGOUT': return anajLogout(raw, lang, spoken);
-    case 'HELP': return anajHelp(lang, spoken);
+    case 'HELP': return { reply: anajHelp(lang, spoken, false), lang: lang };
+    case 'GENERAL_CHAT': return { reply: useSpoken(anajHelp(lang, null, true)), lang: lang };
     default: return { reply: useSpoken(anajHelp(lang, null, true)), lang: lang };
   }
 }
 /* ---- friend-like extras: settings, language switch, logout, help ---- */
 function anajOpenSettings(raw, lang, spoken) {
   const reply = (spoken && String(spoken).trim()) ? String(spoken).trim() : R6(lang,
-    'Opening Settings. You can paste your Gemini API key, change the voice speed, or switch the platform language here.',
-    'सेटिंग खोल रहा हूँ। यहाँ आप जेमिनी API की डाल सकते हैं, आवाज़ की रफ़्तार बदल सकते हैं, या पूरे प्लेटफ़ॉर्म की भाषा बदल सकते हैं।',
-    'सेटिंग खोलत बानी। इहाँ आप जेमिनी API की डाल सकीं, आवाज़ के रफ़्तार बदल सकीं, भा पूरा प्लेटफ़ॉर्म के भाषा बदल सकीं।',
-    'सेटिंग खोलैत छी। इतए अहाँ जेमिनी API की डालि सकैत छी, आवाज़क रफ़्तार बदलि सकैत छी, वा पूरा प्लेटफ़ॉर्मक भाषा बदलि सकैत छी।',
-    'सेटिंग खोलत हईं। इहाँ तोहर जेमिनी API की डाल सकै, आवाज़ के रफ़्तार बदल सकै, या पूरा प्लेटफ़ॉर्म के भाषा बदल सकै।',
-    'सेटिंग खोलैत छी। इतए अहाँ जेमिनी API की डालि सकैत छी, आवाज़क रफ़्तार बदलि सकैत छी, वा पूरा प्लेटफ़ॉर्मक भाषा बदलि सकैत छी।');
+    'Opening Settings. You can change the platform language, Anaj voice speed, or cloud sync here.',
+    'सेटिंग खोल रहा हूँ। यहाँ आप प्लेटफ़ॉर्म की भाषा, आवाज़ की रफ़्तार या क्लाउड सिंक बदल सकते हैं।',
+    'सेटिंग खोलत बानी। इहाँ रउरा प्लेटफ़ॉर्म के भाषा, आवाज़ के रफ़्तार भा क्लाउड सिंक बदल सकीं।',
+    'सेटिंग खोलैत छी। इतए अहाँ प्लेटफ़ॉर्मक भाषा, आवाज़क रफ़्तार वा क्लाउड सिंक बदलि सकैत छी।',
+    'सेटिंग खोलत हईं। इहाँ तोहर प्लेटफ़ॉर्म के भाषा, आवाज़ के रफ़्तार या क्लाउड सिंक बदल सकै।',
+    'सेटिंग खोलैत छी। इतए अहाँ प्लेटफ़ॉर्मक भाषा, आवाज़क रफ़्तार या क्लाउड सिंक बदलि सकैत छी।');
   return { reply: reply, lang: lang, after: function () { setTimeout(function () { try { openSettings(); } catch (e) {} }, 200); } };
 }
-function anajSwitchLang(P, raw, lang) {
+function anajSwitchLang(P, raw, lang, spoken) {
   const want = normLangWord(String((P && (P.lang || P.language || P.value)) || '') + ' ' + raw) || normLangWord(raw);
   if (!want) return { reply: R6(lang,
     'Which language? You can say English, Hindi, Bhojpuri, Maithili, Magahi or Angika.',
     'कौन-सी भाषा? आप कह सकते हैं अंग्रेज़ी, हिंदी, भोजपुरी, मैथिली, मगही या अंगिका।',
-    'कवन भाषा? आप कह सकीं अंग्रेज़ी, हिंदी, भोजपुरी, मैथिली, मगही भा अंगिका।',
+    'कवन भाषा? रउरा कह सकीं अंग्रेज़ी, हिंदी, भोजपुरी, मैथिली, मगही भा अंगिका।',
     'कोन भाषा? अहाँ कहि सकैत छी अंग्रेज़ी, हिंदी, भोजपुरी, मैथिली, मगही वा अंगिका।',
     'कवन भाषा? तोहर कह सकै अंग्रेज़ी, हिंदी, भोजपुरी, मैथिली, मगही या अंगिका।',
     'कोन भाषा? अहाँ कहि सकैत छी अंग्रेज़ी, हिंदी, भोजपुरी, मैथिली, मगही या अंगिका।'), lang: lang };
-  state.replyLang = want; saveSettings(); syncLangUI();
+  state.replyLang = want;
+  state.listenLang = want;
+  if (P && P.applyToUi) {
+    setUILang(want);
+  } else {
+    saveSettings();
+    syncLangUI();
+    syncListenUI();
+    renderChips();
+  }
   const nm = shortLangName(want);
-  return { reply: R6(want,
-    'Done, I will now reply in ' + nm + '.',
-    'ठीक है, अब मैं ' + nm + ' में जवाब दूँगा।',
-    'ठीक बा, अब हम ' + nm + ' में जवाब देब।',
-    'ठीक अछि, आब हम ' + nm + ' मे जवाब देब।',
-    'ठीक हई, अब हम ' + nm + ' में जवाब देब।',
-    'ठीक छी, आब हम ' + nm + ' मे जवाब देब।'), lang: want };
+  const fallback = R6(want,
+    'Done! I will now listen and reply in ' + nm + '.',
+    'ठीक है! अब मैं ' + nm + ' में सुनूँगा और जवाब दूँगा।',
+    'ठीक बा! अब हम ' + nm + ' में सुनब आ जवाब देब।',
+    'ठीक अछि! आब हम ' + nm + ' मे सुनब आ जवाब देब।',
+    'ठीक हई! अब हम ' + nm + ' में सुनब आ जवाब देब।',
+    'ठीक छै! आब हम ' + nm + ' में सुनब आ जवाब देब।');
+  return { reply: (spoken && String(spoken).trim() && detectLang(spoken, want) === want) ? String(spoken).trim() : fallback, lang: want };
 }
 function anajLogout(raw, lang, spoken) {
-  if (!state.user) return { reply: R6(lang, 'You are not logged in right now.', 'अभी आप लॉगिन नहीं हैं।', 'अभी आप लॉगिन नइखीं।', 'आब अहाँ लॉगिन नहि छी।', 'अभी तोहर लॉगिन नइखे।', 'आब अहाँ लॉगिन नहि छी।'), lang: lang };
+  if (!state.user) return { reply: R6(lang, 'You are not logged in right now.', 'अभी आप लॉगिन नहीं हैं।', 'अभी रउरा लॉगिन नइखीं।', 'आब अहाँ लॉगिन नहि छी।', 'अभी तोहर लॉगिन नइखे।', 'आब अहाँ लॉगिन नहि छी।'), lang: lang };
   const reply = (spoken && String(spoken).trim()) ? String(spoken).trim() : R6(lang,
     'Logging you out now. Come back soon, friend!',
     'आपको लॉगआउट कर रहा हूँ। जल्दी वापस आइए, दोस्त!',
-    'आपके लॉगआउट करत बानी। जल्दी वापस आईं, दोस्त!',
+    'रउरा के लॉगआउट करत बानी। जल्दी वापस आईं, दोस्त!',
     'अहाँके लॉगआउट कऽ रहल छी। जल्दिए वापस आबू, मित्र!',
     'तोहर लॉगआउट करत हईं। जल्दी वापस आ, दोस्त!',
     'अहाँके लॉगआउट कऽ रहल छी। जल्दिए वापस आबू, मित्र!');
@@ -2078,24 +2677,24 @@ function anajHelp(lang, spoken, asFallback) {
       'I did not fully understand that. Here is what I can do: ', 'मैं पूरी तरह समझ नहीं पाया। मैं ये सब कर सकता हूँ: ',
       'हम पूरा नइखीं समझलीं। हम ई सब कर सकीं: ', 'हम पूरा नहि बुझलहुँ। हम ई सब कऽ सकैत छी: ',
       'हम पूरा नइखीं बुझलीं। हम ई सब कर सकीं: ', 'हम पूरा नहि बुझलहुँ। हम ई सब कऽ सकैत छी: ')
-    : R6(lang, 'I am Anaj, your farming friend. ', 'मैं अनाज हूँ, आपका खेती दोस्त। ', 'हम अनाज हईं, आपका खेती दोस्त। ',
+    : R6(lang, 'I am Anaj, your farming friend. ', 'मैं अनाज हूँ, आपका खेती दोस्त। ', 'हम अनाज हईं, रउरा खेती दोस्त। ',
       'हम अनाज छी, अहाँक खेती मित्र। ', 'हम अनाज हईं, तोहर खेती दोस्त। ', 'हम अनाज छी, अहाँक खेती मित्र। ');
   const body = R6(lang,
-    'Ask me any question about your crop, soil, weather, mandi prices, pests or schemes, and I will explain like a friend. Or tell me to do something and I will open it for you: plan seeds and fertilizer, scan a packet, show trusted sellers, show schemes, read your saved details, update your profile, change the language, open settings, or log out.',
-    'आप फसल, मिट्टी, मौसम, मंडी भाव, कीट या योजना के बारे में कुछ भी पूछिए, मैं दोस्त की तरह समझाऊँगा। या कुछ करने को कहिए, मैं खोल दूँगा: बीज-खाद का प्लान, पैकेट स्कैन, भरोसेमंद विक्रेता, योजनाएँ, आपकी सेव जानकारी, प्रोफाइल अपडेट, भाषा बदलना, सेटिंग खोलना, या लॉगआउट।',
-    'फसल, माटी, मौसम, मंडी भाव, कीड़ा भा योजना के बारे में कुछे घूँ पूछीं, हम दोस्त के तरह बताईं। भा कुछ करे के कहीं, हम खोल देब: बीज-खाद के प्लान, पैकेट स्कैन, भरोसेमंद विक्रेता, योजना, आपके सेव जानकारी, प्रोफाइल अपडेट, भाषा बदलल, सेटिंग खोलल, भा लॉगआउट।',
-    'फसल, माटि, मौसम, मंडी भाव, कीट वा योजनाक बारे मे किछु पूछू, हम मित्रक नीचाँ बुझाएब। वा किछु करबाक कहू, हम खोलि देब: बीज-खादक योजना, पैकेट स्कैन, भरोसेमंद विक्रेता, योजना, अहाँक सेव जानकारी, प्रोफाइल अपडेट, भाषा बदलनाइ, सेटिंग खोलनाइ, वा लॉगआउट।',
-    'फसल, माटी, मौसम, मंडी भाव, कीड़ा या योजना के बारे में कुछो पूछ, हम दोस्त के तरह बताब। या कुछ करे के कह, हम खोल देब: बीज-खाद के प्लान, पैकेट स्कैन, भरोसेमंद विक्रेता, योजना, तोहर सेव जानकारी, प्रोफाइल अपडेट, भाषा बदलल, सेटिंग खोलल, या लॉगआउट।',
-    'फसल, माटि, मौसम, मंडी भाव, कीट या योजनाक बारे मे किछु पूछू, हम मित्रक नीचाँ बुझाएब। किछु करबाक कहू, हम खोलि देब: बीज-खादक योजना, पैकेट स्कैन, भरोसेमंद विक्रेता, योजना, अहाँक सेव जानकारी, प्रोफाइल अपडेट, भाषा बदलनाइ, सेटिंग खोलनाइ, या लॉगआउट।');
+    'Ask me any question about your crop, soil, weather, mandi prices, pests or schemes, and I will explain like a friend. Or tell me to plan seeds and fertilizer, scan a packet, show trusted sellers, show schemes, read your saved details, update your profile, change language, or open settings.',
+    'आप फसल, मिट्टी, मौसम, मंडी भाव, कीट या योजना के बारे में कुछ भी पूछिए, मैं दोस्त की तरह समझाऊँगा। या कहिए: बीज-खाद का प्लान बनाओ, पैकेट स्कैन करो, भरोसेमंद विक्रेता दिखाओ, योजनाएँ बताओ, अपनी सेव जानकारी सुनो, प्रोफाइल बदलो, या भाषा बदलो।',
+    'फसल, माटी, मौसम, मंडी भाव, कीड़ा भा योजना के बारे में कुछे घूँ पूछीं, हम दोस्त के तरह बताईं। भा कहीं: बीज-खाद के प्लान बनाव, पैकेट स्कैन करीं, भरोसेमंद विक्रेता देखाईं, योजना बताईं, सेव जानकारी सुनीं, प्रोफाइल बदलीं, भा भाषा बदलीं।',
+    'फसल, माटि, मौसम, मंडी भाव, कीट वा योजनाक बारे मे किछु पूछू, हम मित्रक नीचाँ बुझाएब। वा कहू: बीज-खादक योजना बनाउ, पैकेट स्कैन करू, विश्वासनीय विक्रेता देखाउ, योजना बताउ, सहेजल जानकारी सुनू, प्रोफाइल बदलू, वा भाषा बदलू।',
+    'फसल, माटी, मौसम, मंडी भाव, कीड़ा या योजना के बारे में कुछो पूछ, हम दोस्त के तरह बताब। या कह: बीज-खाद के प्लान बनाव, पैकेट स्कैन कर, भरोसेमंद बिक्रेता दिखा, योजना बता, सेव जानकारी सुन, प्रोफाइल बदल, या भाषा बदल।',
+    'फसल, माटि, मौसम, मंडी भाव, कीट या योजनाक बारे मे किछु पूछू, हम मित्रक नीचाँ बुझाएब। कहू: बीज-खादक प्लान बनै, पैकेट स्कैन करै, भरोसेमंद बिक्रेता देखै, योजना बतै, सेव जानकारी सुनै, प्रोफाइल बदलै, या भाषा बदलै।');
   return intro + body;
 }
 function navReply(tab, lang) {
   const en = { planner: 'Opening the Seed & Fertilizer Planner.', scanner: 'Opening the Packet Scanner.', sellers: 'Opening the Trusted Sellers Directory.', schemes: 'Opening Government Schemes.', profile: 'Opening your Profile and Document Vault.' };
   const hi = { planner: 'बीज और खाद योजना खोल रहा हूँ।', scanner: 'पैकेट स्कैनर खोल रहा हूँ।', sellers: 'भरोसेमंद विक्रेता सूची खोल रहा हूँ।', schemes: 'सरकारी योजनाएँ खोल रहा हूँ।', profile: 'आपका प्रोफाइल और दस्तावेज़ वॉल्ट खोल रहा हूँ।' };
-  const bho = { planner: 'बीज आ खाद के योजना खोलत बानी।', scanner: 'पैकेट स्कैनर खोलत बानी।', sellers: 'भरोसेमंद विक्रेता के लिस्ट खोलत बानी।', schemes: 'सरकारी योजना खोलत बानी।', profile: 'आपके प्रोफाइल आ दस्तावेज़ वॉल्ट खोलत बानी।' };
-  const mai = { planner: 'बीज आ खादक योजना खोलैत छी।', scanner: 'पैकेट स्कैनर खोलैत छी।', sellers: 'भरोसेमंद विक्रेताक सूची खोलैत छी।', schemes: 'सरकारी योजना खोलैत छी।', profile: 'अहाँक प्रोफाइल आ दस्तावेज़ वॉल्ट खोलैत छी।' };
-  const mag = { planner: 'बीज आ खाद के योजना खोलत हईं।', scanner: 'पैकेट स्कैनर खोलत हईं।', sellers: 'भरोसेमंद विक्रेता के सूची खोलत हईं।', schemes: 'सरकारी योजना खोलत हईं।', profile: 'तोहर प्रोफाइल आ दस्तावेज़ वॉल्ट खोलत हईं।' };
-  const ang = { planner: 'बीज आ खादक योजना खोलैत छी।', scanner: 'पैकेट स्कैनर खोलैत छी।', sellers: 'भरोसेमंद विक्रेताक सूची खोलैत छी।', schemes: 'सरकारी योजना खोलैत छी।', profile: 'अहाँक प्रोफाइल आ दस्तावेज़ वॉल्ट खोलैत छी।' };
+  const bho = { planner: 'बीज आ खाद के योजना खोलत बानी।', scanner: 'पैकेट स्कैनर खोलत बानी।', sellers: 'भरोसेमंद विक्रेता के लिस्ट खोलत बानी।', schemes: 'सरकारी योजना खोलत बानी।', profile: 'रउरा प्रोफाइल आ दस्तावेज़ वॉल्ट खोलत बानी।' };
+  const mai = { planner: 'बीज आ खादक योजना खोलैत छी।', scanner: 'पैकेट स्कैनर खोलैत छी।', sellers: 'विश्वासनीय विक्रेताक सूची खोलैत छी।', schemes: 'सरकारी योजना खोलैत छी।', profile: 'अहाँक प्रोफाइल आ दस्तावेज़ वॉल्ट खोलैत छी।' };
+  const mag = { planner: 'बीज आ खाद के योजना खोलत हईं।', scanner: 'पैकेट स्कैनर खोलत हईं।', sellers: 'भरोसेमंद बिक्रेता के सूची खोलत हईं।', schemes: 'सरकारी योजना खोलत हईं।', profile: 'तोहर प्रोफाइल आ दस्तावेज़ वॉल्ट खोलत हईं।' };
+  const ang = { planner: 'बीज आ खादक योजना खोलैत छी।', scanner: 'पैकेट स्कैनर खोलैत छी।', sellers: 'भरोसेमंद बिक्रेताक सूची खोलैत छी।', schemes: 'सरकारी योजना खोलैत छी।', profile: 'अहाँक प्रोफाइल आ दस्तावेज़ वॉल्ट खोलैत छी।' };
   const pick = function (m) { return m[tab] || m.planner; };
   if (lang === 'en') return pick(en);
   if (lang === 'bho') return pick(bho);
@@ -2104,59 +2703,126 @@ function navReply(tab, lang) {
   if (lang === 'ang') return pick(ang);
   return pick(hi);
 }
+function toAsciiDigits(s) {
+  return String(s || '').replace(/[\u0966-\u096F]/g, d => String(d.charCodeAt(0) - 0x0966));
+}
+function parseLandFromText(raw) {
+  const s = toAsciiDigits(raw);
+  const direct = s.match(/(\d+(?:\.\d+)?)\s*(kattha|katha|katta|कट्ठा|कठा|कट्ठे|bigha|बीघा|बीघे|acre|एकड़|एकड़)/i);
+  if (direct) {
+    let val = parseFloat(direct[1]);
+    let unit = 'Kattha';
+    if (/bigha|बीघा|बीघे/i.test(direct[2])) unit = 'Bigha';
+    else if (/acre|एकड़|एकड़/i.test(direct[2])) { val = r2(val * 32); unit = 'Kattha'; }
+    return { land: val, unit: unit };
+  }
+  const wordNums = {
+    'आधा': 0.5, 'डेढ़': 1.5, 'ढाई': 2.5, 'एक': 1, 'दो': 2, 'दुई': 2, 'तीन': 3, 'चार': 4,
+    'पांच': 5, 'पाँच': 5, 'छह': 6, 'छौ': 6, 'सात': 7, 'आठ': 8, 'नौ': 9, 'दस': 10,
+    'ग्यारह': 11, 'बारह': 12, 'तेरह': 13, 'चौदह': 14, 'पंद्रह': 15, 'पन्द्रह': 15,
+    'सोलह': 16, 'सत्रह': 17, 'अठारह': 18, 'उन्नीस': 19, 'बीस': 20, 'पच्चीस': 25, 'तीस': 30,
+    'ek': 1, 'do': 2, 'teen': 3, 'char': 4, 'panch': 5, 'paanch': 5, 'das': 10, 'pandrah': 15, 'bees': 20
+  };
+  const unitM = s.match(/(kattha|katha|katta|कट्ठा|कठा|कट्ठे|bigha|बीघा|बीघे|acre|एकड़|एकड़)/i);
+  if (unitM) {
+    const low = s.toLowerCase();
+    for (const w in wordNums) {
+      if (low.indexOf(w) >= 0) {
+        let val = wordNums[w];
+        let unit = /bigha|बीघा|बीघे/i.test(unitM[1]) ? 'Bigha' : 'Kattha';
+        if (/acre|एकड़|एकड़/i.test(unitM[1])) { val = r2(val * 32); unit = 'Kattha'; }
+        return { land: val, unit: unit };
+      }
+    }
+  }
+  return null;
+}
 function anajCalculate(P, raw, lang, spoken) {
   const u = state.user || {};
   const crop = normCrop(P.crop) || detectCrop(String(raw).toLowerCase()) || u.crop || 'wheat';
   const district = normDistrict(P.district) || detectDistrict(raw) || u.district || 'Patna';
-  const landM = String(raw).match(/(\d+(?:\.\d+)?)\s*(kattha|katha|कट्ठा|bigha|बीघा)/i);
-  const land = parseFloat(P.land) || (landM ? parseFloat(landM[1]) : 0) || u.land || 10;
-  const unit = normUnit(P.unit) || (landM && /bigha|बीघा/i.test(landM[2]) ? 'Bigha' : (u.landUnit || 'Kattha'));
+  const parsedLand = parseLandFromText(raw);
+  const land = parseFloat(P.land) || (parsedLand ? parsedLand.land : 0) || u.land || 10;
+  const unit = normUnit(P.unit) || (parsedLand ? parsedLand.unit : (u.landUnit || 'Kattha'));
   goTab('planner');
   $('plDistrict').value = district; $('plCrop').value = crop; $('plLand').value = land; $('plUnit').value = unit;
   const sn = CROP_DB[crop].seasons.indexOf($('plSeason').value) < 0 ? CROP_DB[crop].seasons[0] : $('plSeason').value;
   $('plSeason').value = sn;
   const p = calcPlanner();
-  if (!p) return { reply: R(lang, 'Please tell me the land size, for example 15 kattha.', 'कृपया ज़मीन का नाप बताइए, जैसे 15 कट्ठा।'), lang: lang };
+  if (!p) return { reply: R6(lang,
+    'Please tell me the land size, for example 15 kattha.',
+    'कृपया ज़मीन का नाप बताइए, जैसे 15 कट्ठा।',
+    'कृपया जमीन के नाप बताईं, जइसे 15 कट्ठा।',
+    'कृपया जमीनक नाप बताउ, जेना 15 कट्ठा।',
+    'कृपया जमीन के नाप बता, जइसे 15 कट्ठा।',
+    'कृपया जमीनक नाप बतै, जइसे 15 कट्ठा।'), lang: lang };
   saveShoppingList(true);
-  const seed = p.seeds[0];
-  const ferts = p.ferts.map(f => (lang === 'en' ? (f.name + ' ' + f.kg + ' kg') : (f.name + ' ' + f.kg + ' किलो'))).join(', ');
-  const base = R(lang,
-    'Plan ready for ' + p.land + ' ' + p.unit + ' of ' + cropEN(p.crop) + ' in ' + p.district + '. Seed: ' + seed.n + ', ' + seed.kg + ' kilograms, about ' + Math.round(seed.cost) + ' rupees. Fertilizer: ' + ferts + '. Total budget about ' + Math.round(p.total) + ' rupees.',
-    p.district + ' में ' + p.land + ' ' + p.unit + ' ' + cropLabel(p.crop, lang) + ' का प्लान तैयार है। बीज: ' + seed.n + ', ' + seed.kg + ' किलो, लगभग ' + Math.round(seed.cost) + ' रुपये। खाद: ' + ferts + '। कुल खर्च लगभग ' + Math.round(p.total) + ' रुपये।');
-  return { reply: base + ' ' + R(lang, 'I have also saved this as an offline shopping list.', 'मैंने इसे ऑफलाइन खरीद सूची में भी सेव कर दिया है।'), lang: lang };
+  const base = planSummaryText(p, lang);
+  const savedNote = R6(lang,
+    'I have also saved this as an offline shopping list.',
+    'मैंने इसे ऑफलाइन खरीद सूची में भी सेव कर दिया है।',
+    'हम एकरा के ऑफलाइन खरीद सूची में भी सेव क देले बानी।',
+    'हम एकरा ऑफलाइन खरीद सूची मे सेहो सहेजि देने छी।',
+    'हम एकरा ऑफलाइन खरीद सूची में भी सेव कर देली हई।',
+    'हम एकरा ऑफलाइन खरीद सूची में भी सेव क देल छी।');
+  return { reply: base + ' ' + savedNote, lang: lang };
 }
 function anajTriggerScanner(P, raw, lang, spoken) {
   goTab('scanner');
   const s = (String(raw) + ' ' + JSON.stringify(P || {})).toLowerCase();
   let which = null;
   if (s.indexOf('urea') >= 0 || s.indexOf('यूरिया') >= 0) which = SCAN_PRESETS[0];
-  else if (s.indexOf('dap') >= 0) which = SCAN_PRESETS[1];
-  else if (s.indexOf('maize') >= 0 || s.indexOf('मक्का') >= 0 || s.indexOf('seed') >= 0 || s.indexOf('बीज') >= 0) which = SCAN_PRESETS[2];
+  else if (s.indexOf('dap') >= 0 || s.indexOf('डीएपी') >= 0 || s.indexOf('डी.ए.पी') >= 0 || s.indexOf('डाई') >= 0) which = SCAN_PRESETS[1];
+  else if (s.indexOf('maize') >= 0 || s.indexOf('मक्का') >= 0 || s.indexOf('मक्कई') >= 0 || s.indexOf('seed') >= 0 || s.indexOf('बीज') >= 0) which = SCAN_PRESETS[2];
   if (which) {
-    setTimeout(function () { runScan(which.data, 'Anaj voice · sample packet'); }, 400);
-    return { reply: R(lang, 'Opening the scanner and checking the ' + which.label + '. ' + scanResultText(which.data), 'स्कैनर खोल रहा हूँ और ' + which.label + ' जाँच रहा हूँ। MRP ' + Math.round(which.data.govtMRP) + ' रुपये, दुकानदार का दाम ' + Math.round(which.data.dealer) + ' रुपये।'), lang: lang };
+    setTimeout(function () { runScan(which.data, 'Anaj voice · sample packet'); }, 350);
+    return { reply: scanResultText(which.data, lang), lang: lang };
   }
-  setTimeout(function () { try { $('scanCamera').click(); } catch (e) {} }, 500);
-  return { reply: (spoken && String(spoken).trim()) ? String(spoken).trim() : R(lang, 'The scanner is open. Point the camera at the packet, or upload a photo.', 'स्कैनर खुल गया। कैमरा पैकेट पर कीजिए, या फोटो अपलोड कीजिए।'), lang: lang };
+  setTimeout(function () { try { $('scanCamera').click(); } catch (e) {} }, 450);
+  return { reply: (spoken && String(spoken).trim()) ? String(spoken).trim() : R6(lang,
+    'The scanner is open. Point the camera at the packet, or upload a photo.',
+    'स्कैनर खुल गया है। कैमरा पैकेट पर कीजिए, या फोटो अपलोड कीजिए।',
+    'स्कैनर खुल गइल बा। कैमरा पैकेट पर करीं, भा फोटो चढ़ाईं।',
+    'स्कैनर खुलि गेल अछि। कैमरा पैकेट पर करू, वा फोटो अपलोड करू।',
+    'स्कैनर खुल गेल हई। कैमरा पैकेट पर कर, या फोटो चढ़ा।',
+    'स्कैनर खुलि गेल छै। कैमरा पैकेट पर करै, या फोटो चढ़ै।'), lang: lang };
 }
 function anajUpdateProfile(P, raw, lang, spoken) {
   const u = state.user;
-  if (!u) return { reply: R(lang, 'Please log in first, then I can update your profile.', 'कृपया पहले लॉगिन करें, फिर मैं प्रोफाइल बदल सकता हूँ।'), lang: lang };
+  if (!u) return { reply: R6(lang,
+    'Please log in first, then I can update your profile.',
+    'कृपया पहले लॉगिन करें, फिर मैं प्रोफाइल बदल सकता हूँ।',
+    'कृपया पहिले लॉगिन करीं, तब हम प्रोफाइल बदल सकीं।',
+    'कृपया पहिने लॉगिन करू, तखन हम प्रोफाइल बदलि सकब।',
+    'पहिले लॉगिन कर, तब हम प्रोफाइल बदल सकब।',
+    'पहिले लॉगिन करै, तब हम प्रोफाइल बदल सकै छी।'), lang: lang };
   const changed = [];
   const p = P || {};
   if (p.field !== undefined && p.value !== undefined) { const lb = applyProfileField(u, p.field, p.value); if (lb) changed.push(lb); }
   ['name', 'age', 'district', 'village', 'block', 'crop', 'land', 'landUnit', 'unit'].forEach(function (k) {
-    if (p[k] !== undefined) { const lb = applyProfileField(u, k === 'unit' ? 'landUnit' : k, p[k]); if (lb && changed.indexOf(lb) < 0) changed.push(lb); }
+    if (p[k] !== undefined && p[k] !== null && p[k] !== '') { const lb = applyProfileField(u, k === 'unit' ? 'landUnit' : k, p[k]); if (lb && changed.indexOf(lb) < 0) changed.push(lb); }
   });
   if (!changed.length) parseProfileFromText(u, raw, changed);
-  if (!changed.length) return { reply: (spoken && String(spoken).trim()) ? String(spoken).trim() : R(lang, 'Tell me what to change, for example, set my land to 20 kattha.', 'बताइए क्या बदलना है, जैसे मेरी ज़मीन 20 कट्ठा कर दो।'), lang: lang };
+  if (!changed.length) return { reply: (spoken && String(spoken).trim()) ? String(spoken).trim() : R6(lang,
+    'Tell me what to change, for example, set my land to 20 kattha.',
+    'बताइए क्या बदलना है, जैसे मेरी ज़मीन 20 कट्ठा कर दो।',
+    'बताईं का बदले के बा, जइसे हमार जमीन 20 कट्ठा कर द।',
+    'बताउ की बदलबाक अछि, जेना हमर जमीन 20 कट्ठा कऽ दिअ।',
+    'बता का बदले के हई, जइसे हमर जमीन 20 कट्ठा कर दे।',
+    'बतै की बदलै के छै, जइसे हमर जमीन 20 कट्ठा क दै।'), lang: lang };
   users.upsert(u.userId, u); users.upsert(u.mobile, u); persistUser();
   renderUserStrip(); renderProfile();
   if ($('plDistrict') && u.district) $('plDistrict').value = u.district;
   if ($('plCrop') && u.crop) $('plCrop').value = u.crop;
   if ($('selDistrict') && u.district) { $('selDistrict').value = u.district; renderSellers(); }
   const summary = changed.join(', ');
-  return { reply: (spoken && String(spoken).trim()) ? String(spoken).trim() : R(lang, 'Done. I updated your ' + summary + '.', 'ठीक है। मैंने आपका ' + summary + ' अपडेट कर दिया।'), lang: lang };
+  return { reply: (spoken && String(spoken).trim()) ? String(spoken).trim() : R6(lang,
+    'Done. I updated your ' + summary + '.',
+    'ठीक है। मैंने आपका ' + summary + ' अपडेट कर दिया है।',
+    'ठीक बा। हम रउरा ' + summary + ' अपडेट क देले बानी।',
+    'ठीक अछि। हम अहाँक ' + summary + ' अपडेट कऽ देलहुँ।',
+    'ठीक हई। हम तोहर ' + summary + ' अपडेट कर देली हई।',
+    'ठीक छै। हम अहाँक ' + summary + ' अपडेट क देल छी।'), lang: lang };
 }
 function applyProfileField(u, key, val) {
   const k = String(key || '').toLowerCase();
@@ -2164,59 +2830,174 @@ function applyProfileField(u, key, val) {
   if (k === 'district' || k === 'zila') { const d = normDistrict(val); if (d) { u.district = d; return 'district'; } return null; }
   if (k === 'village' || k === 'gaon') { u.village = String(val).trim(); return 'village'; }
   if (k === 'block' || k === 'prakhand') { u.block = String(val).trim(); return 'block'; }
-  if (k === 'age' || k === 'umar') { const a = parseInt(val, 10); if (a >= 18 && a <= 100) { u.age = a; return 'age'; } return null; }
+  if (k === 'age' || k === 'umar') { const a = parseInt(toAsciiDigits(val), 10); if (a >= 18 && a <= 100) { u.age = a; return 'age'; } return null; }
   if (k === 'crop' || k === 'fasal') { const c = normCrop(val); if (c) { u.crop = c; return 'crop'; } return null; }
-  if (k === 'land' || k === 'landsize' || k === 'zameen' || k === 'jameen') { const n = parseFloat(val); if (n > 0) { u.land = n; return 'land'; } return null; }
+  if (k === 'land' || k === 'landsize' || k === 'zameen' || k === 'jameen') { const n = parseFloat(toAsciiDigits(val)); if (n > 0) { u.land = n; return 'land'; } return null; }
   if (k === 'landunit' || k === 'unit') { const un = normUnit(val); if (un) { u.landUnit = un; return 'unit'; } return null; }
   return null;
 }
 function parseProfileFromText(u, raw, changed) {
-  const s = String(raw);
-  const landM = s.match(/(\d+(?:\.\d+)?)\s*(kattha|katha|कट्ठा|bigha|बीघा)/i);
-  if (landM && /(land|zameen|jameen|जमीन|नाप|khet|खेत|kattha|katha|bigha|बीघा|set|kar do|कर दो|badal|बदल)/i.test(s)) {
-    u.land = parseFloat(landM[1]); u.landUnit = /bigha|बीघा/i.test(landM[2]) ? 'Bigha' : 'Kattha'; changed.push('land');
+  const s = toAsciiDigits(raw);
+  const pl = parseLandFromText(s);
+  if (pl && /(land|zameen|jameen|जमीन|ज़मीन|नाप|khet|खेत|kattha|katha|bigha|बीघा|set|kar do|कर दो|कर द|कऽ दिअ|कर दे|badal|बदल|update)/i.test(s)) {
+    u.land = pl.land; u.landUnit = pl.unit; changed.push('land');
   }
-  const d = detectDistrict(s); if (d && /(district|zila|जिला|badal|बदल|set|kar do|कर दो)/i.test(s)) { u.district = d; changed.push('district'); }
-  const c = detectCrop(s.toLowerCase()); if (c && /(crop|fasal|फसल|grow|ugau|उगा|badal|बदल)/i.test(s)) { u.crop = c; changed.push('crop'); }
+  const d = detectDistrict(s); if (d && /(district|zila|जिला|badal|बदल|set|kar do|कर दो|कर द|update)/i.test(s)) { u.district = d; changed.push('district'); }
+  const c = detectCrop(s.toLowerCase()); if (c && /(crop|fasal|फसल|grow|ugau|उगा|badal|बदल|set|update)/i.test(s)) { u.crop = c; changed.push('crop'); }
 }
 function anajReadData(P, raw, lang, spoken) {
   const u = state.user;
-  if (!u) return { reply: R(lang, 'Please log in first, then I can read your saved details.', 'कृपया पहले लॉगिन करें, फिर मैं आपकी सेव जानकारी पढ़ सकता हूँ।'), lang: lang };
+  if (!u) return { reply: R6(lang,
+    'Please log in first, then I can read your saved details.',
+    'कृपया पहले लॉगिन करें, फिर मैं आपकी सेव जानकारी पढ़ सकता हूँ।',
+    'पहिले लॉगिन करीं, तब हम रउरा सेव जानकारी पढ़ सकीं।',
+    'पहिने लॉगिन करू, तखन हम अहाँक सहेजल जानकारी पढ़ि सकब।',
+    'पहिले लॉगिन कर, तब हम तोहर सेव जानकारी पढ़ सकब।',
+    'पहिले लॉगिन करै, तब हम अहाँक सेव जानकारी पढ़ सकै छी।'), lang: lang };
   const what = (String((P && (P.what || P.field || P.topic)) || '') + ' ' + raw).toLowerCase();
-  if (/vault|document|dastavez|दस्तावे|कागज/.test(what)) {
+  const uHi = (u.landUnit || 'Kattha') === 'Bigha' ? 'बीघा' : 'कट्ठा';
+  if (/vault|document|dastavez|दस्तावे|कागज|वॉल्ट/.test(what)) {
     const v = u.vault || [];
     goTab('profile');
-    if (!v.length) return { reply: R(lang, 'Your vault is empty. You can upload Aadhaar, ABHA card or land receipts.', 'आपका वॉल्ट खाली है। आधार, आभा कार्ड या ज़मीन की रसीद अपलोड कर सकते हैं।'), lang: lang };
-    return { reply: R(lang, 'Your vault has ' + v.length + ' document(s): ' + v.map(d => d.name).slice(0, 6).join(', ') + '.', 'आपके वॉल्ट में ' + v.length + ' दस्तावेज़ हैं: ' + v.map(d => d.name).slice(0, 6).join(', ') + '।'), lang: lang };
+    if (!v.length) return { reply: R6(lang,
+      'Your vault is empty. You can upload Aadhaar, ABHA card or land receipts.',
+      'आपका वॉल्ट खाली है। आप आधार, आभा कार्ड या ज़मीन की रसीद अपलोड कर सकते हैं।',
+      'रउरा वॉल्ट खाली बा। रउरा आधार, आभा कार्ड भा जमीन के रसीद चढ़ा सकीं।',
+      'अहाँक वॉल्ट खाली अछि। अहाँ आधार, आभा कार्ड वा जमीनक रसीद अपलोड कऽ सकैत छी।',
+      'तोहर वॉल्ट खाली हई। आधार, आभा कार्ड या जमीन के रसीद चढ़ा सकै।',
+      'अहाँक वॉल्ट खाली छै। आधार, आभा कार्ड या जमीनक रसीद चढ़ै सकै छी।'), lang: lang };
+    const names = v.map(d => d.name).slice(0, 6).join(', ');
+    return { reply: R6(lang,
+      'Your vault has ' + v.length + ' document(s): ' + names + '.',
+      'आपके वॉल्ट में ' + v.length + ' दस्तावेज़ हैं: ' + names + '।',
+      'रउरा वॉल्ट में ' + v.length + ' गो कागज बा: ' + names + '।',
+      'अहाँक वॉल्ट मे ' + v.length + ' टा दस्तावेज़ अछि: ' + names + '।',
+      'तोहर वॉल्ट में ' + v.length + ' गो कागज हई: ' + names + '।',
+      'अहाँक वॉल्ट में ' + v.length + ' टा दस्तावेज़ छै: ' + names + '।'), lang: lang };
   }
-  if (/list|shopping|saved|kharid|खरीद|सूची/.test(what)) {
+  if (/list|shopping|saved list|kharid|खरीद|सूची/.test(what)) {
     const l = u.lists || [];
-    if (!l.length) return { reply: R(lang, 'You have no saved shopping lists yet.', 'अभी कोई खरीद सूची सेव नहीं है।'), lang: lang };
-    return { reply: R(lang, 'You have ' + l.length + ' saved shopping list(s). The latest is ' + l[0].title + ', about ' + Math.round(l[0].total) + ' rupees.', 'आपकी ' + l.length + ' खरीद सूची सेव हैं। सबसे नई: ' + l[0].title + ', लगभग ' + Math.round(l[0].total) + ' रुपये।'), lang: lang };
+    if (!l.length) return { reply: R6(lang,
+      'You have no saved shopping lists yet.',
+      'अभी कोई खरीद सूची सेव नहीं है।',
+      'अभी कोनो खरीद सूची सेव नइखे।',
+      'एखन धरि कोनो खरीद सूची सहेजल नहि अछि।',
+      'अभी कोनो खरीद सूची सेव नइखे।',
+      'अभी कोनो खरीद सूची सेव नै छै।'), lang: lang };
+    return { reply: R6(lang,
+      'You have ' + l.length + ' saved shopping list(s). The latest is ' + l[0].title + ', about ' + Math.round(l[0].total) + ' rupees.',
+      'आपकी ' + l.length + ' खरीद सूची सेव हैं। सबसे नई: ' + l[0].title + ', लगभग ' + Math.round(l[0].total) + ' रुपये।',
+      'रउरा ' + l.length + ' गो खरीद सूची सेव बा। सबसे नया: ' + l[0].title + ', करीब ' + Math.round(l[0].total) + ' रुपया।',
+      'अहाँक ' + l.length + ' टा खरीद सूची सहेजल अछि। सबसँ नव: ' + l[0].title + ', लगभग ' + Math.round(l[0].total) + ' टाका।',
+      'तोहर ' + l.length + ' गो खरीद सूची सेव हई। सबसे नया: ' + l[0].title + ', करीब ' + Math.round(l[0].total) + ' रुपया।',
+      'अहाँक ' + l.length + ' टा खरीद सूची सेव छै। सबसे नया: ' + l[0].title + ', करीब ' + Math.round(l[0].total) + ' रुपया।'), lang: lang };
   }
-  if (/land|zameen|jameen|जमीन|नाप/.test(what)) return { reply: R(lang, 'Your saved land size is ' + (u.land || 0) + ' ' + (u.landUnit || 'Kattha') + '.', 'आपका सेव ज़मीन का नाप ' + (u.land || 0) + ' ' + (u.landUnit || 'Kattha') + ' है।'), lang: lang };
-  if (/district|zila|जिला/.test(what)) return { reply: R(lang, 'Your district is ' + (u.district || '—') + '.', 'आपका जिला ' + (u.district || '—') + ' है।'), lang: lang };
-  if (/crop|fasal|फसल/.test(what)) return { reply: R(lang, 'Your primary crop is ' + cropEN(u.crop) + '.', 'आपकी मुख्य फसल ' + cropLabel(u.crop, lang) + ' है।'), lang: lang };
-  if (/age|umar|उम्र/.test(what)) return { reply: R(lang, 'Your age is ' + (u.age || '—') + '.', 'आपकी उम्र ' + (u.age || '—') + ' है।'), lang: lang };
-  if (/name|naam|नाम/.test(what)) return { reply: R(lang, 'Your name is ' + (u.name || '—') + '.', 'आपका नाम ' + (u.name || '—') + ' है।'), lang: lang };
-  return { reply: R(lang, 'Your profile: name ' + u.name + ', district ' + (u.district || '—') + ', land ' + (u.land || 0) + ' ' + (u.landUnit || 'Kattha') + ', primary crop ' + cropEN(u.crop) + '. Vault has ' + ((u.vault || []).length) + ' document(s).', 'आपकी प्रोफाइल: नाम ' + u.name + ', जिला ' + (u.district || '—') + ', ज़मीन ' + (u.land || 0) + ' ' + (u.landUnit || 'Kattha') + ', मुख्य फसल ' + cropLabel(u.crop, lang) + '। वॉल्ट में ' + ((u.vault || []).length) + ' दस्तावेज़ हैं।'), lang: lang };
+  if (/land|zameen|jameen|जमीन|ज़मीन|नाप|khet|खेत/.test(what)) return { reply: R6(lang,
+    'Your saved land size is ' + (u.land || 0) + ' ' + (u.landUnit || 'Kattha') + '.',
+    'आपका सेव ज़मीन का नाप ' + (u.land || 0) + ' ' + uHi + ' है।',
+    'रउरा सेव जमीन के नाप ' + (u.land || 0) + ' ' + uHi + ' बा।',
+    'अहाँक सहेजल जमीनक नाप ' + (u.land || 0) + ' ' + uHi + ' अछि।',
+    'तोहर सेव जमीन के नाप ' + (u.land || 0) + ' ' + uHi + ' हई।',
+    'अहाँक सेव जमीनक नाप ' + (u.land || 0) + ' ' + uHi + ' छै।'), lang: lang };
+  if (/district|zila|जिला/.test(what)) return { reply: R6(lang,
+    'Your district is ' + (u.district || '—') + '.',
+    'आपका जिला ' + (u.district || '—') + ' है।',
+    'रउरा जिला ' + (u.district || '—') + ' बा।',
+    'अहाँक जिला ' + (u.district || '—') + ' अछि।',
+    'तोहर जिला ' + (u.district || '—') + ' हई।',
+    'अहाँक जिला ' + (u.district || '—') + ' छै।'), lang: lang };
+  if (/crop|fasal|फसल/.test(what)) return { reply: R6(lang,
+    'Your primary crop is ' + cropEN(u.crop) + '.',
+    'आपकी मुख्य फसल ' + cropLabel(u.crop, lang) + ' है।',
+    'रउरा मुख्य फसल ' + cropLabel(u.crop, lang) + ' बा।',
+    'अहाँक मुख्य फसल ' + cropLabel(u.crop, lang) + ' अछि।',
+    'तोहर मुख्य फसल ' + cropLabel(u.crop, lang) + ' हई।',
+    'अहाँक मुख्य फसल ' + cropLabel(u.crop, lang) + ' छै।'), lang: lang };
+  if (/age|umar|उम्र|उमिर/.test(what)) return { reply: R6(lang,
+    'Your age is ' + (u.age || '—') + '.',
+    'आपकी उम्र ' + (u.age || '—') + ' साल है।',
+    'रउरा उमिर ' + (u.age || '—') + ' बरिस बा।',
+    'अहाँक उमिर ' + (u.age || '—') + ' वर्ष अछि।',
+    'तोहर उमिर ' + (u.age || '—') + ' साल हई।',
+    'अहाँक उमिर ' + (u.age || '—') + ' साल छै।'), lang: lang };
+  if (/name|naam|नाम/.test(what)) return { reply: R6(lang,
+    'Your name is ' + (u.name || '—') + '.',
+    'आपका नाम ' + (u.name || '—') + ' है।',
+    'रउरा नाम ' + (u.name || '—') + ' बा।',
+    'अहाँक नाम ' + (u.name || '—') + ' अछि।',
+    'तोहर नाम ' + (u.name || '—') + ' हई।',
+    'अहाँक नाम ' + (u.name || '—') + ' छै।'), lang: lang };
+  return { reply: R6(lang,
+    'Your profile: name ' + u.name + ', district ' + (u.district || '—') + ', land ' + (u.land || 0) + ' ' + (u.landUnit || 'Kattha') + ', primary crop ' + cropEN(u.crop) + '. Vault has ' + ((u.vault || []).length) + ' document(s).',
+    'आपकी प्रोफाइल: नाम ' + u.name + ', जिला ' + (u.district || '—') + ', ज़मीन ' + (u.land || 0) + ' ' + uHi + ', मुख्य फसल ' + cropLabel(u.crop, lang) + '। वॉल्ट में ' + ((u.vault || []).length) + ' दस्तावेज़ हैं।',
+    'रउरा प्रोफाइल: नाम ' + u.name + ', जिला ' + (u.district || '—') + ', जमीन ' + (u.land || 0) + ' ' + uHi + ', मुख्य फसल ' + cropLabel(u.crop, lang) + '। वॉल्ट में ' + ((u.vault || []).length) + ' गो कागज बा।',
+    'अहाँक प्रोफाइल: नाम ' + u.name + ', जिला ' + (u.district || '—') + ', जमीन ' + (u.land || 0) + ' ' + uHi + ', मुख्य फसल ' + cropLabel(u.crop, lang) + '। वॉल्ट मे ' + ((u.vault || []).length) + ' टा दस्तावेज़ अछि।',
+    'तोहर प्रोफाइल: नाम ' + u.name + ', जिला ' + (u.district || '—') + ', जमीन ' + (u.land || 0) + ' ' + uHi + ', मुख्य फसल ' + cropLabel(u.crop, lang) + '। वॉल्ट में ' + ((u.vault || []).length) + ' गो कागज हई।',
+    'अहाँक प्रोफाइल: नाम ' + u.name + ', जिला ' + (u.district || '—') + ', जमीन ' + (u.land || 0) + ' ' + uHi + ', मुख्य फसल ' + cropLabel(u.crop, lang) + '। वॉल्ट में ' + ((u.vault || []).length) + ' टा दस्तावेज़ छै।'), lang: lang };
+}
+function schemeExplain(id, lang) {
+  const m = {
+    pmkisan: R6(lang,
+      'PM-KISAN Samman Nidhi gives 6,000 rupees per year in three instalments of 2,000 rupees directly to eligible farmer bank accounts. Keep Aadhaar, bank passbook and land record ready to apply.',
+      'पीएम-किसान सम्मान निधि में पात्र किसान परिवारों को साल के 6,000 रुपये तीन किस्तों में सीधे बैंक खाते में मिलते हैं। आवेदन के लिए आधार, बैंक पासबुक और ज़मीन की रसीद रखें।',
+      'पीएम-किसान सम्मान निधि में किसान परिवार के साल भर में 6,000 रुपया तीन किस्त में सीधे बैंक खाता में मिलेला। आवेदन खातिर आधार, पासबुक आ जमीन के रसीद रखीं।',
+      'पीएम-किसान सम्मान निधि मे पात्र किसान परिवारके सालमे 6,000 टाका तीन किस्तमे सीधे बैंक खातामे भेटैत अछि। आवेदन लेल आधार, बैंक पासबुक आ जमीनक रसीद राखू।',
+      'पीएम-किसान सम्मान निधि में किसान के साल के 6,000 रुपया तीन किस्त में सीधा बैंक खाता में मिलै हई। आधार, पासबुक आ जमीन के रसीद से आवेदन कर सकै।',
+      'पीएम-किसान सम्मान निधि में किसान परिवार के साल भर में 6,000 रुपया तीन किस्त में सीधा बैंक खाता में मिलै छै। आधार, बैंक पासबुक आ जमीनक रसीद से आवेदन करै।'),
+    kcc: R6(lang,
+      'Kisan Credit Card gives short-term crop loans for seeds and fertilizer at just 4 percent effective interest on timely repayment. Apply with Aadhaar, land record and bank account.',
+      'किसान क्रेडिट कार्ड से बीज और खाद के लिए समय पर चुकाने पर सिर्फ 4 प्रतिशत ब्याज पर कृषि लोन मिलता है। आधार, ज़मीन के कागज और बैंक खाते से आवेदन करें।',
+      'किसान क्रेडिट कार्ड से बीज-खाद खातिर समय पर चुकावे पर खाली 4 प्रतिशत ब्याज पर लोन मिलेला। आधार, जमीन के कागज आ बैंक खाता से आवेदन करीं।',
+      'किसान क्रेडिट कार्ड सँ बीज आ खाद लेल समय पर चुकौला पर मात्र 4 प्रतिशत ब्याज पर कृषि लोन भेटैत अछि। आधार, जमीनक कागज आ बैंक खाता सँ आवेदन करू।',
+      'किसान क्रेडिट कार्ड से बीज-खाद ला समय पर चुकावे पर सिर्फ 4 प्रतिशत ब्याज पर लोन मिलै हई। आधार, जमीन के कागज आ बैंक खाता से आवेदन कर।',
+      'किसान क्रेडिट कार्ड से बीज-खाद लेल समय पर चुकाबै पर मात्र 4 प्रतिशत ब्याज पर लोन मिलै छै। आधार, जमीनक कागज आ बैंक खाता से आवेदन करै।'),
+    fsy: R6(lang,
+      'Bihar Rajya Fasal Sahayata Yojana provides compensation if crops are damaged by flood, drought or hailstorm. PACS verifies the loss with your Aadhaar and land receipt.',
+      'बिहार राज्य फसल सहायता योजना में बाढ़, सूखा या ओलावृष्टि से फसल नुकसान पर मुआवजा मिलता है। आधार, ज़मीन रसीद और पैक्स के ज़रिए आवेदन करें।',
+      'बिहार राज्य फसल सहायता योजना में बाढ़, सुखाड़ भा ओला से फसल नुकसान पर मुआवजा मिलेला। आधार आ जमीन के रसीद से पैक्स में आवेदन करीं।',
+      'बिहार राज्य फसल सहायता योजना मे बाढ़ि, सुखार वा ओला सँ फसल नुकसान पर मुआवजा भेटैत अछि। आधार आ जमीनक रसीद सँ पैक्स मे आवेदन करू।',
+      'बिहार राज्य फसल सहायता योजना में बाढ़, सुखाड़ या ओला से फसल नुकसान पर मुआवजा मिलै हई। आधार आ जमीन रसीद से आवेदन कर।',
+      'बिहार राज्य फसल सहायता योजना में बाढ़, सुखाड़ या ओला से फसल नुकसान पर मुआवजा मिलै छै। आधार आ जमीनक रसीद से आवेदन करै।'),
+    diesel: R6(lang,
+      'Bihar Diesel Anudan and Seed Subsidy gives irrigation diesel subsidy and subsidized certified seeds through PACS and the Bihar DBT portal.',
+      'बिहार डीज़ल अनुदान और बीज सब्सिडी योजना में सिंचाई के डीज़ल पर अनुदान और पैक्स से सस्ते प्रमाणित बीज मिलते हैं। डीबीटी पोर्टल पर रसीद के साथ आवेदन करें।',
+      'बिहार डीज़ल अनुदान आ बीज सब्सिडी में सिंचाई के डीज़ल पर छूट आ पैक्स से सस्ता बीज मिलेला। डीबीटी पोर्टल पर रसीद के साथ आवेदन करीं।',
+      'बिहार डीज़ल अनुदान आ बीज सब्सिडी मे सिंचाईक डीज़ल पर अनुदान आ पैक्स सँ सस्ता प्रमाणित बीज भेटैत अछि। डीबीटी पोर्टल पर आवेदन करू।',
+      'बिहार डीज़ल अनुदान आ बीज सब्सिडी में सिंचाई ला डीज़ल पर अनुदान आ सस्ता बीज मिलै हई। डीबीटी पोर्टल पर आवेदन कर।',
+      'बिहार डीज़ल अनुदान आ बीज सब्सिडी में सिंचाई लेल डीज़ल पर छूट आ सस्ता बीज मिलै छै। डीबीटी पोर्टल पर आवेदन करै।'),
+    dbt: R6(lang,
+      'DBT Agriculture Bihar is the main farmer registration portal for seed subsidies, diesel subsidy and direct benefit transfers into your bank account.',
+      'डीबीटी कृषि बिहार पोर्टल पर पंजीकरण करके आप बीज सब्सिडी, डीज़ल अनुदान और सरकारी सहायता सीधे अपने बैंक खाते में पा सकते हैं।',
+      'डीबीटी कृषि बिहार पर रजिस्ट्रेशन कर के रउरा बीज सब्सिडी आ सरकारी मदद सीधे बैंक खाता में पा सकीं।',
+      'डीबीटी कृषि बिहार पोर्टल पर पंजीकरण कऽ अहाँ बीज सब्सिडी आ सरकारी सहायता सीधे अपन बैंक खातामे पाबि सकैत छी।',
+      'डीबीटी कृषि बिहार पर रजिस्ट्रेशन करके तोहर बीज सब्सिडी आ सरकारी मदद सीधा बैंक खाता में पा सकै।',
+      'डीबीटी कृषि बिहार पोर्टल पर रजिस्ट्रेशन क के अहाँ बीज सब्सिडी आ सरकारी मदद सीधा बैंक खाता में पा सकै छी।')
+  };
+  return m[id] || '';
 }
 function anajOpenScheme(P, raw, lang, spoken) {
   goTab('schemes');
   const sc = matchScheme(((P && (P.scheme || P.name)) || '') + ' ' + raw);
   if (sc) {
     highlightScheme(sc.id);
-    return { reply: R(lang, sc.name + '. ' + sc.desc + ' Eligibility: ' + sc.elig.join('; ') + '. You can apply directly on the official portal.', sc.name + '। पात्रता: ' + sc.elig.join('; ') + '। आप सरकारी पोर्टल पर सीधे आवेदन कर सकते हैं।'), lang: lang };
+    const localExp = schemeExplain(sc.id, lang);
+    return { reply: (spoken && String(spoken).trim()) ? String(spoken).trim() : (localExp || sc.name), lang: lang };
   }
-  return { reply: (spoken && String(spoken).trim()) ? String(spoken).trim() : R(lang, 'Opening Government Schemes. Check DBT Bihar, PM-KISAN, Fasal Sahayata, KCC loan or Diesel Anudan.', 'सरकारी योजनाएँ खोल रहा हूँ: डीबीटी बिहार, पीएम-किसान, फसल सहायता, केसीसी लोन या डीज़ल अनुदान।'), lang: lang };
+  return { reply: (spoken && String(spoken).trim()) ? String(spoken).trim() : R6(lang,
+    'Opening Government Schemes. Check DBT Bihar, PM-KISAN, Fasal Sahayata, KCC loan or Diesel Anudan.',
+    'सरकारी योजनाएँ खोल रहा हूँ: डीबीटी बिहार, पीएम-किसान, फसल सहायता, केसीसी लोन और डीज़ल अनुदान।',
+    'सरकारी योजना खोलत बानी: डीबीटी बिहार, पीएम-किसान, फसल सहायता, केसीसी लोन आ डीज़ल अनुदान।',
+    'सरकारी योजना खोलैत छी: डीबीटी बिहार, पीएम-किसान, फसल सहायता, केसीसी लोन आ डीज़ल अनुदान।',
+    'सरकारी योजना खोलत हईं: डीबीटी बिहार, पीएम-किसान, फसल सहायता, केसीसी लोन आ डीज़ल अनुदान।',
+    'सरकारी योजना खोलैत छी: डीबीटी बिहार, पीएम-किसान, फसल सहायता, केसीसी लोन आ डीज़ल अनुदान।'), lang: lang };
 }
 function matchScheme(text) {
   const s = String(text || '').toLowerCase();
-  if (/pm[- ]?kisan|pmkisan|सम्मान|6000|6,000/.test(s)) return SCHEMES.find(x => x.id === 'pmkisan');
-  if (/kcc|credit card|4%|loan|लोन|कर्ज/.test(s)) return SCHEMES.find(x => x.id === 'kcc');
-  if (/sahayata|fsy|फसल सहायता|flood|drought|बाढ|सूखा|मुआवज|compensat|बीमा|insurance/.test(s)) return SCHEMES.find(x => x.id === 'fsy');
-  if (/diesel|डीज़ल|irrigation|सिंचाई|anudan|अनुदान/.test(s)) return SCHEMES.find(x => x.id === 'diesel');
-  if (/dbt|subsid|सब्सिडी|registration|पंजीकरण|beej|बीज/.test(s)) return SCHEMES.find(x => x.id === 'dbt');
+  if (/pm[- ]?kisan|pmkisan|पीएम[- ]?किसान|सम्मान|6000|6,000/.test(s)) return SCHEMES.find(x => x.id === 'pmkisan');
+  if (/kcc|केसीसी|credit card|क्रेडिट कार्ड|4%|loan|लोन|कर्ज/.test(s)) return SCHEMES.find(x => x.id === 'kcc');
+  if (/sahayata|fsy|फसल सहायता|flood|drought|बाढ|बाढ़|सूखा|सुखाड़|मुआवज|compensat|बीमा|insurance/.test(s)) return SCHEMES.find(x => x.id === 'fsy');
+  if (/diesel|डीज़ल|डीजल|irrigation|सिंचाई|anudan|अनुदान/.test(s)) return SCHEMES.find(x => x.id === 'diesel');
+  if (/dbt|डीबीटी|subsid|सब्सिडी|registration|पंजीकरण|रजिस्ट्रेशन/.test(s)) return SCHEMES.find(x => x.id === 'dbt');
   return null;
 }
 function highlightScheme(id) {
@@ -2227,17 +3008,17 @@ function highlightScheme(id) {
 }
 function mapTab(key) {
   const s = String(key || '').toLowerCase();
-  if (s.indexOf('plan') >= 0) return 'planner';
-  if (s.indexOf('scan') >= 0) return 'scanner';
-  if (s.indexOf('seller') >= 0 || s.indexOf('shop') >= 0 || s.indexOf('dukan') >= 0 || s.indexOf('market') >= 0) return 'sellers';
-  if (s.indexOf('scheme') >= 0 || s.indexOf('yojana') >= 0 || s.indexOf('subsid') >= 0) return 'schemes';
-  if (s.indexOf('profile') >= 0 || s.indexOf('vault') >= 0 || s.indexOf('account') >= 0 || s.indexOf('document') >= 0) return 'profile';
+  if (s.indexOf('plan') >= 0 || s.indexOf('बीज') >= 0 || s.indexOf('खाद') >= 0) return 'planner';
+  if (s.indexOf('scan') >= 0 || s.indexOf('स्कैन') >= 0 || s.indexOf('पैकेट') >= 0) return 'scanner';
+  if (s.indexOf('seller') >= 0 || s.indexOf('shop') >= 0 || s.indexOf('dukan') >= 0 || s.indexOf('market') >= 0 || s.indexOf('दुकान') >= 0 || s.indexOf('विक्रेता') >= 0) return 'sellers';
+  if (s.indexOf('scheme') >= 0 || s.indexOf('yojana') >= 0 || s.indexOf('subsid') >= 0 || s.indexOf('योजना') >= 0) return 'schemes';
+  if (s.indexOf('profile') >= 0 || s.indexOf('vault') >= 0 || s.indexOf('account') >= 0 || s.indexOf('document') >= 0 || s.indexOf('प्रोफाइल') >= 0 || s.indexOf('वॉल्ट') >= 0) return 'profile';
   return 'planner';
 }
 function normText(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
 function normCrop(v) { const s = normText(v); if (!s) return null; const k = detectCrop(s); if (k) return k; const f = CROPS.find(x => x.k === s); return f ? f.k : null; }
 function normDistrict(v) { const s = normText(v); if (!s) return null; const hit = DISTRICTS.find(x => x.toLowerCase() === s); return hit || detectDistrict(s); }
-function normUnit(v) { const s = normText(v); if (!s) return null; if (s.indexOf('bigh') >= 0 || s.indexOf('बीघा') >= 0) return 'Bigha'; if (s.indexOf('kat') >= 0 || s.indexOf('कट्ठा') >= 0 || s.indexOf('कठा') >= 0) return 'Kattha'; return null; }
+function normUnit(v) { const s = normText(v); if (!s) return null; if (s.indexOf('bigh') >= 0 || s.indexOf('बीघा') >= 0 || s.indexOf('बीघे') >= 0) return 'Bigha'; if (s.indexOf('kat') >= 0 || s.indexOf('कट्ठा') >= 0 || s.indexOf('कठा') >= 0 || s.indexOf('कट्ठे') >= 0) return 'Kattha'; return null; }
 function cropLabel(k, lang) { const c = CROPS.find(x => x.k === k); if (!c) return k || ''; return lang === 'en' ? c.en : c.hi; }
 function R(lang, en, hi) { return lang === 'en' ? en : hi; }
 /* Replies in all six languages; regional dialects fall back to Hindi if a line is not supplied. */
@@ -2251,81 +3032,62 @@ function R6(lang, en, hi, bho, mai, mag, ang) {
 }
 function normLangWord(s) {
   const t = String(s || '').toLowerCase();
-  if (t.indexOf('bhojpuri') >= 0 || t.indexOf('भोजपुरी') >= 0) return 'bho';
-  if (t.indexOf('maithili') >= 0 || t.indexOf('मैथिली') >= 0) return 'mai';
-  if (t.indexOf('magahi') >= 0 || t.indexOf('मगही') >= 0) return 'mag';
-  if (t.indexOf('angika') >= 0 || t.indexOf('अंगिका') >= 0) return 'ang';
-  if (t.indexOf('hindi') >= 0 || t.indexOf('हिंदी') >= 0 || t.indexOf('हिन्दी') >= 0) return 'hi';
-  if (t.indexOf('english') >= 0 || t.indexOf('अंग्रेज') >= 0 || t.indexOf('अंग्रेज़') >= 0 || t.indexOf('inglish') >= 0) return 'en';
+  if (t.indexOf('bhojpuri') >= 0 || t.indexOf('भोजपुरी') >= 0 || t === 'bho') return 'bho';
+  if (t.indexOf('maithili') >= 0 || t.indexOf('मैथिली') >= 0 || t === 'mai') return 'mai';
+  if (t.indexOf('magahi') >= 0 || t.indexOf('मगही') >= 0 || t === 'mag') return 'mag';
+  if (t.indexOf('angika') >= 0 || t.indexOf('अंगिका') >= 0 || t === 'ang') return 'ang';
+  if (t.indexOf('hindi') >= 0 || t.indexOf('हिंदी') >= 0 || t.indexOf('हिन्दी') >= 0 || t === 'hi') return 'hi';
+  if (t.indexOf('english') >= 0 || t.indexOf('अंग्रेज') >= 0 || t.indexOf('अंग्रेज़') >= 0 || t.indexOf('inglish') >= 0 || t === 'en') return 'en';
   return null;
 }
 function shortLangName(code) { return String(LANG_NAME[code] || 'English').replace(/\s*\(.*\)\s*/, ''); }
 function plannerReply(lang, raw, t) {
-  const u = state.user || {};
-  const crop = detectCrop(t) || u.crop || 'wheat';
-  const district = detectDistrict(raw) || u.district || 'Patna';
-  const landM = raw.match(/(\d+(?:\.\d+)?)\s*(kattha|katha|कट्ठा|bigha|बीघा)/i);
-  const land = landM ? parseFloat(landM[1]) : (u.land || 10);
-  const unit = (landM && /bigha|बीघा/i.test(landM[2])) || (!landM && u.landUnit === 'Bigha') ? 'Bigha' : 'Kattha';
-  goTab('planner');
-  $('plDistrict').value = district; $('plCrop').value = crop; $('plLand').value = land; $('plUnit').value = unit;
-  const sn = CROP_DB[crop].seasons.indexOf($('plSeason').value) < 0 ? CROP_DB[crop].seasons[0] : $('plSeason').value;
-  $('plSeason').value = sn;
-  const p = calcPlanner();
-  if (!p) return { intent: 'planner', lang: lang, reply: R(lang, 'Please tell me the land size, for example 15 kattha.', 'कृपया ज़मीन का नाप बताइए, जैसे 15 कट्ठा।') };
-  const reply = R(lang,
-    'Plan ready for ' + p.land + ' ' + p.unit + ' of ' + cropEN(p.crop) + ' in ' + p.district + '. Seed: ' + p.seeds[0].n + ' — ' + p.seeds[0].kg + ' kg. Fertilizer: ' + p.ferts.map(f => f.name + ' ' + f.kg + ' kg').join(', ') + '. Total budget about ' + Math.round(p.total) + ' rupees.',
-    p.district + ' में ' + p.land + ' ' + p.unit + ' ' + cropEN(p.crop) + ' का पूरा प्लान तैयार है। बीज: ' + p.seeds[0].n + ' — ' + p.seeds[0].kg + ' किलो। खाद: ' + p.ferts.map(f => f.name + ' ' + f.kg + ' किलो').join(', ') + '। कुल खर्च लगभग ' + Math.round(p.total) + ' रुपये।');
-  return { intent: 'planner', lang: lang, reply: reply };
+  return anajCalculate({}, raw, lang, null);
 }
 function processCommand(raw) {
-  const lang = detectLang(raw);
-  const t = String(raw).toLowerCase();
+  const lang = detectLang(raw, state.replyLang);
+  const t = toAsciiDigits(raw).toLowerCase();
   const u = state.user || {};
   const has = arr => arr.some(w => t.indexOf(w) >= 0);
 
-  /* --- language switch (works in any phrasing / dialect word) --- */
-  const switchVerb = has([' in ', 'mein', ' में ', 'bolo', 'बोल', 'badlo', 'बदल', 'speak', 'reply', 'language', 'भाषा', 'jawaab', 'जवाब', 'karo', 'कर']);
+  /* --- language switch (works in all 6 languages & phrasings) --- */
+  const switchVerb = has([' in ', 'mein', ' में', ' मे ', 'bolo', 'बोल', 'बाजू', 'बात कर', 'badlo', 'बदल', 'speak', 'reply', 'language', 'भाषा', 'jawaab', 'जवाब', 'karo', 'कर']);
   const wantLang = normLangWord(raw);
-  if (wantLang && switchVerb) return anajSwitchLang({}, raw, lang);
+  if (wantLang && (switchVerb || t.trim().length <= 14)) return anajSwitchLang({}, raw, lang);
 
-  /* --- settings / logout (friend opens them for you) --- */
-  if (has(['setting', 'settings', 'सेटिंग', 'api key', 'apikey', 'api ki', 'key daal', 'gemini', 'voice speed', 'awaz', 'आवाज़'])) {
-    return { intent: 'settings', lang: lang, reply: R6(lang,
-      'Opening Settings for you. You can paste your Gemini API key or change the voice speed and platform language.',
-      'आपके लिए सेटिंग खोल रहा हूँ। यहाँ जेमिनी API की या आवाज़ की रफ़्तार और भाषा बदल सकते हैं।',
-      'आपके लिए सेटिंग खोलत बानी। इहाँ जेमिनी API की भा आवाज़ के रफ़्तार आ भाषा बदल सकीं।',
-      'अहाँक लेल सेटिंग खोलैत छी। इतए जेमिनी API की वा आवाज़क रफ़्तार आ भाषा बदलि सकैत छी।',
-      'तोहर लेल सेटिंग खोलत हईं। इहाँ जेमिनी API की या आवाज़ के रफ़्तार आ भाषा बदल सकै।',
-      'अहाँक लेल सेटिंग खोलैत छी। इतए जेमिनी API की या आवाज़क रफ़्तार आ भाषा बदलि सकैत छी।'),
-      after: function () { setTimeout(function () { try { openSettings(); } catch (e) {} }, 200); } };
+  /* --- settings / logout --- */
+  if (has(['setting', 'settings', 'सेटिंग', 'voice speed', 'awaz', 'आवाज़', 'रफ़्तार', 'रफ्तार'])) {
+    return anajOpenSettings(raw, lang, null);
   }
   if (has(['logout', 'log out', 'लॉगआउट', 'लॉग आउट', 'sign out', 'signout'])) {
-    if (!u.userId) return { intent: 'logout', lang: lang, reply: R6(lang, 'You are not logged in right now.', 'अभी आप लॉगिन नहीं हैं।', 'अभी आप लॉगिन नइखीं।', 'आब अहाँ लॉगिन नहि छी।', 'अभी तोहर लॉगिन नइखे।', 'आब अहाँ लॉगिन नहि छी।') };
-    return { intent: 'logout', lang: lang, reply: R6(lang, 'Logging you out now. Come back soon, friend!', 'आपको लॉगआउट कर रहा हूँ। जल्दी वापस आइए, दोस्त!', 'आपके लॉगआउट करत बानी। जल्दी वापस आईं, दोस्त!', 'अहाँके लॉगआउट कऽ रहल छी। जल्दिए वापस आबू, मित्र!', 'तोहर लॉगआउट करत हईं। जल्दी वापस आ, दोस्त!', 'अहाँके लॉगआउट कऽ रहल छी। जल्दिए वापस आबू, मित्र!'),
-      after: function () { setTimeout(function () { try { closeAnaj(); doLogout(); } catch (e) {} }, 300); } };
+    return anajLogout(raw, lang, null);
+  }
+
+  /* --- profile updates (e.g. "set my land to 20 kattha" / "मेरी ज़मीन 20 कट्ठा कर दो") --- */
+  if (has(['update', 'change my', 'set my', 'कर दो', 'कर द', 'कर दे', 'कऽ दिअ', 'बदल दो', 'बदल द', 'अपडेट', 'badal do', 'kar do']) &&
+      (parseLandFromText(raw) || detectDistrict(raw) || detectCrop(t))) {
+    return anajUpdateProfile({}, raw, lang, null);
+  }
+
+  /* --- read saved profile / land / shopping lists / vault documents --- */
+  if (has(['saved land', 'my land', 'मेरी जमीन', 'मेरी ज़मीन', 'हमार जमीन', 'हमर जमीन', 'जमीन कितनी', 'जमीन केतना', 'जमीन कतेक', 'which documents', 'कौन से दस्तावे', 'saved list', 'खरीद सूची', 'my district', 'मेरा जिला', 'हमार जिला', 'my crop', 'मेरी फसल', 'my age', 'मेरी उम्र', 'my name', 'मेरा नाम', 'read my profile', 'मेरी जानकारी'])) {
+    return anajReadData({}, raw, lang, null);
   }
 
   /* --- planner --- */
-  if (has(['plan', 'seed', 'fertilizer', 'fertiliser', 'beej', 'khad', 'बीज', 'खाद', 'उर्वरक', 'योजना बना', 'planner'])) {
-    return plannerReply(lang, raw, t);
+  if (has(['plan', 'प्लान', 'seed', 'fertilizer', 'fertiliser', 'beej', 'khad', 'बीज', 'खाद', 'उर्वरक', 'योजना बना', 'planner'])) {
+    return anajCalculate({}, raw, lang, null);
   }
 
   /* --- scanner --- */
-  if (has(['scan', 'packet', 'urea', 'यूरिया', 'स्कैन', 'पैकेट', 'mrp', 'overcharge', 'ocr', 'bag', 'dap', 'fertilizer bag'])) {
-    goTab('scanner');
-    let which = null;
-    if (t.indexOf('urea') >= 0 || t.indexOf('यूरिया') >= 0) which = SCAN_PRESETS[0];
-    else if (t.indexOf('dap') >= 0) which = SCAN_PRESETS[1];
-    else if (t.indexOf('maize') >= 0 || t.indexOf('मक्का') >= 0) which = SCAN_PRESETS[2];
-    if (which) { setTimeout(function () { runScan(which.data, 'Anaj voice · sample packet'); }, 400); return { intent: 'scan', lang: lang, reply: R(lang, 'Opening the scanner and checking the ' + which.label + '. ' + scanResultText(which.data), 'स्कैनर खोल रहा हूँ और ' + which.label + ' जाँच रहा हूँ। ' + 'MRP ' + Math.round(which.data.govtMRP) + ' रुपये, दुकानदार का दाम ' + Math.round(which.data.dealer) + ' रुपये।') }; }
-    return { intent: 'scan', lang: lang, reply: R(lang, 'Scanner opened. Point the camera at the fertilizer or seed packet, or pick a sample packet.', 'स्कैनर खुल गया। कैमरा खाद या बीज के पैकेट पर करें, या नमूना पैकेट चुनें।') };
+  if (has(['scan', 'packet', 'urea', 'यूरिया', 'स्कैन', 'पैकेट', 'mrp', 'overcharge', 'ocr', 'bag', 'dap', 'डीएपी', 'डी.ए.पी', 'डाई', 'fertilizer bag', 'दाम जाँच', 'रेट जाँच'])) {
+    return anajTriggerScanner({}, raw, lang, null);
   }
 
-  /* --- sellers --- */
-  if (has(['seller', 'shop', 'dealer', 'dukan', 'dukaan', 'biscoman', 'pacs', 'kvk', 'विक्रेता', 'दुकान', 'डीलर', 'near me'])) {
+  /* --- sellers (district-aware!) --- */
+  if (has(['seller', 'shop', 'dealer', 'dukan', 'dukaan', 'biscoman', 'pacs', 'kvk', 'विक्रेता', 'बिक्रेता', 'दुकान', 'डीलर', 'near me', 'नजदीक', 'नज़दीक'])) {
     goTab('sellers');
-    const d = u.district || 'Patna';
+    const d = detectDistrict(raw) || u.district || 'Patna';
     $('selDistrict').value = d; renderSellers();
     const list = sellersFor(d);
     const kinds = list.map(s => s.kind).join(', ');
@@ -2333,21 +3095,14 @@ function processCommand(raw) {
       'Showing trusted sellers in ' + d + '. ' + kinds + '. Tap any card to listen to the full address and helpline.',
       d + ' में भरोसेमंद विक्रेता दिखा रहा हूँ: ' + kinds + '। पूरा पता और हेल्पलाइन सुनने के लिए कार्ड पर टैप करें।',
       d + ' में भरोसेमंद विक्रेता देखावत बानी: ' + kinds + '। पूरा पता आ हेल्पलाइन सुने खातिर कार्ड पर टैप करीं।',
-      'अहाँक ' + d + ' जिला मे भरोसेमंद विक्रेता देखावैत छी: ' + kinds + '। पूरा पता आ हेल्पलाइन सुनबाक लेल कार्ड पर टैप करू।',
-      d + ' में भरोसेमंद विक्रेता देखावत हईं: ' + kinds + '। पूरा पता आ हेल्पलाइन सुने खातिर कार्ड पर टैप कर।',
-      'अहाँक ' + d + ' जिला मे भरोसेमंद विक्रेता देखावैत छी: ' + kinds + '। पूरा पता आ हेल्पलाइन सुनबाक लेल कार्ड पर टैप करू।') };
+      'अहाँक ' + d + ' जिला मे विश्वासनीय विक्रेता देखावैत छी: ' + kinds + '। पूरा पता आ हेल्पलाइन सुनबाक लेल कार्ड पर टैप करू।',
+      d + ' में भरोसेमंद बिक्रेता देखावत हईं: ' + kinds + '। पूरा पता आ हेल्पलाइन सुने खातिर कार्ड पर टैप कर।',
+      'अहाँक ' + d + ' जिला मे भरोसेमंद बिक्रेता देखावैत छी: ' + kinds + '। पूरा पता आ हेल्पलाइन सुनै लेल कार्ड पर टैप करै।') };
   }
 
-  /* --- schemes --- */
-  if (has(['scheme', 'yojana', 'subsidy', 'योजना', 'सब्सिडी', 'pm-kisan', 'pm kisan', 'kcc', 'किसान सम्मान'])) {
-    goTab('schemes');
-    return { intent: 'schemes', lang: lang, reply: R6(lang,
-      'Opening Government Schemes. You can apply for DBT Agriculture Bihar, PM-KISAN, Fasal Sahayata Yojana, KCC 4% loan and Diesel Anudan. Each card has an official apply link.',
-      'सरकारी योजनाएँ खोल रहा हूँ: डीबीटी कृषि बिहार, पीएम-किसान, फसल सहायता योजना, केसीसी 4% लोन और डीज़ल अनुदान। हर कार्ड पर सरकारी आवेदन लिंक है।',
-      'सरकारी योजना खोलत बानी: डीबीटी कृषि बिहार, पीएम-किसान, फसल सहायता योजना, केसीसी 4% लोन आ डीज़ल अनुदान। हर कार्ड पर सरकारी आवेदन लिंक बा।',
-      'सरकारी योजना खोलैत छी: डीबीटी कृषि बिहार, पीएम-किसान, फसल सहायता योजना, केसीसी 4% लोन आ डीज़ल अनुदान। हर कार्ड पर सरकारी आवेदन लिंक अछि।',
-      'सरकारी योजना खोलत हईं: डीबीटी कृषि बिहार, पीएम-किसान, फसल सहायता योजना, केसीसी 4% लोन आ डीज़ल अनुदान। हर कार्ड पर सरकारी आवेदन लिंक बा।',
-      'सरकारी योजना खोलैत छी: डीबीटी कृषि बिहार, पीएम-किसान, फसल सहायता योजना, केसीसी 4% लोन आ डीज़ल अनुदान। हर कार्ड पर सरकारी आवेदन लिंक अछि।') };
+  /* --- schemes (specific scheme highlight + explanation in all 6 languages!) --- */
+  if (matchScheme(raw) || has(['scheme', 'yojana', 'subsidy', 'योजना', 'सब्सिडी', 'pm-kisan', 'pm kisan', 'पीएम किसान', 'kcc', 'केसीसी', 'किसान सम्मान', 'लोन', 'बीमा'])) {
+    return anajOpenScheme({}, raw, lang, null);
   }
 
   /* --- profile / vault --- */
@@ -2356,31 +3111,30 @@ function processCommand(raw) {
     return { intent: 'vault', lang: lang, reply: R6(lang,
       'Opening your digital document vault. You can store Aadhaar, ABHA card, land receipt, KCC passbook and receipts safely offline.',
       'आपका डिजिटल दस्तावेज़ वॉल्ट खोल रहा हूँ। आधार, आभा कार्ड, ज़मीन की रसीद, केसीसी पासबुक और रसीदें ऑफलाइन सुरक्षित रख सकते हैं।',
-      'आपके डिजिटल दस्तावेज़ वॉल्ट खोलत बानी। आधार, आभा कार्ड, ज़मीन के रसीद, केसीसी पासबुक आ रसीद ऑफलाइन सुरक्षित रख सकीं।',
-      'अहाँक डिजिटल दस्तावेज़ वॉल्ट खोलैत छी। आधार, आभा कार्ड, ज़मीनक रसीद, केसीसी पासबुक आ रसीद ऑफलाइन सुरक्षित राखि सकैत छी।',
-      'तोहर डिजिटल दस्तावेज़ वॉल्ट खोलत हईं। आधार, आभा कार्ड, ज़मीन के रसीद, केसीसी पासबुक आ रसीद ऑफलाइन सुरक्षित रख सकै।',
-      'अहाँक डिजिटल दस्तावेज़ वॉल्ट खोलैत छी। आधार, आभा कार्ड, ज़मीनक रसीद, केसीसी पासबुक आ रसीद ऑफलाइन सुरक्षित राखि सकैत छी।') };
+      'रउरा डिजिटल दस्तावेज़ वॉल्ट खोलत बानी। आधार, आभा कार्ड, जमीन के रसीद, केसीसी पासबुक आ रसीद ऑफलाइन सुरक्षित रख सकीं।',
+      'अहाँक डिजिटल दस्तावेज़ वॉल्ट खोलैत छी। आधार, आभा कार्ड, जमीनक रसीद, केसीसी पासबुक आ रसीद ऑफलाइन सुरक्षित राखि सकैत छी।',
+      'तोहर डिजिटल दस्तावेज़ वॉल्ट खोलत हईं। आधार, आभा कार्ड, जमीन के रसीद, केसीसी पासबुक आ रसीद ऑफलाइन सुरक्षित रख सकै।',
+      'अहाँक डिजिटल दस्तावेज़ वॉल्ट खोलैत छी। आधार, आभा कार्ड, जमीनक रसीद, केसीसी पासबुक आ रसीद ऑफलाइन सुरक्षित रख सकै छी।') };
   }
   if (has(['profile', 'प्रोफाइल', 'my account', 'mera khata', 'मेरा खाता', 'khata', 'खाता'])) {
     goTab('profile');
     return { intent: 'profile', lang: lang, reply: R6(lang,
       'Here is your profile, ' + (u.name || 'farmer') + '. You can edit and save your details or upload a new photo.',
       'यह आपकी प्रोफाइल है, ' + (u.name || 'किसान') + '। आप जानकारी बदल सकते हैं या नई फोटो लगा सकते हैं।',
-      'ई आपके प्रोफाइल बा, ' + (u.name || 'किसान') + '। आप जानकारी बदल सकीं भा नई फोटो लगा सकीं।',
+      'ई रउरा प्रोफाइल बा, ' + (u.name || 'किसान') + '। रउरा जानकारी बदल सकीं भा नई फोटो लगा सकीं।',
       'ई अहाँक प्रोफाइल अछि, ' + (u.name || 'किसान') + '। अहाँ जानकारी बदलि सकैत छी वा नव फोटो लगा सकैत छी।',
-      'ई तोहर प्रोफाइल बा, ' + (u.name || 'किसान') + '। तोहर जानकारी बदल सकै या नव फोटो लगा सकै।',
-      'ई अहाँक प्रोफाइल अछि, ' + (u.name || 'किसान') + '। अहाँ जानकारी बदलि सकैत छी वा नव फोटो लगा सकैत छी।') };
+      'ई तोहर प्रोफाइल हई, ' + (u.name || 'किसान') + '। तोहर जानकारी बदल सकै या नव फोटो लगा सकै।',
+      'ई अहाँक प्रोफाइल छै, ' + (u.name || 'किसान') + '। अहाँ जानकारी बदल सकै छी या नव फोटो लगा सकै छी।') };
   }
 
   /* --- greetings / help --- */
-  if (has(['hello', 'hi ', 'namaste', 'नमस्ते', 'हेलो', 'प्रणाम', 'kaise ho', 'kaise', 'help', 'madad', 'मदद', 'kya kar sakte', 'क्या कर सक', 'what can you do', 'can you do', 'kya kar', 'तुम क्या कर', 'kya kaam'])) {
+  if (has(['hello', 'hi ', 'namaste', 'नमस्ते', 'हेलो', 'प्रणाम', 'kaise ho', 'kaise', 'help', 'madad', 'मदद', 'kya kar sakte', 'क्या कर सक', 'का-का कर', 'की-की', 'what can you do', 'can you do', 'kya kar', 'तुम क्या कर', 'kya kaam'])) {
     return { intent: 'help', lang: lang, reply: anajHelp(lang, null, false) };
   }
 
-  /* --- graceful fallback: a mention of crop/district/land still gives a useful plan --- */
-  if (has(['गेहूँ', 'गेहू', 'धान', 'मक्का', 'आलू', 'सरसों', 'wheat', 'paddy', 'rice', 'maize', 'potato', 'mustard']) ||
-      /\d+(?:\.\d+)?\s*(kattha|katha|katta|bigha|कट्ठा|बीघा)/i.test(raw) || detectDistrict(raw)) {
-    return plannerReply(lang, raw, t);
+  /* --- graceful fallback: crop/district/land gives a useful plan --- */
+  if (detectCrop(t) || parseLandFromText(raw) || detectDistrict(raw)) {
+    return anajCalculate({}, raw, lang, null);
   }
 
   return { intent: 'unknown', lang: lang, reply: anajHelp(lang, null, true) };
@@ -2406,11 +3160,13 @@ function syncLangUI() {
    Anaj itself, then persist on this device. */
 function setUILang(code) {
   state.uiLang = code || 'en';
-  state.replyLang = state.uiLang;   /* keep Anaj speaking the same language */
+  state.replyLang = state.uiLang;
+  state.listenLang = state.uiLang;
   saveSettings();
   applyI18n();
   refreshTexts();
   syncLangUI();
+  syncListenUI();
   renderNet();
   toast((LANG_NAME[state.uiLang] || 'English') + ' · ' + T('st.uiLang'));
 }
@@ -2421,7 +3177,7 @@ function refreshTexts() {
   if (lastScan) renderScan(lastScan, lastScanSrc);
   renderSellers(); renderSavedLists(); renderSchemes(); renderProfile(); renderVault();
   goTab(state.tab || 'planner');
-  if (anajOpen()) { renderChips(); syncListenUI(); }
+  if (anajOpen()) { renderChips(); syncListenUI(); $('langDetect').textContent = T('aj.anajLang') + ' ' + LANG_NAME[state.replyLang]; }
 }
 
 /* ---------------- Supabase cloud sync (offline-first) ---------------- */
@@ -2552,7 +3308,6 @@ function copySbSql() {
 
 /* ---------------- settings ---------------- */
 function openSettings() {
-  $('apiKeyInput').value = state.apiKey || '';
   $('voiceRate').value = String(state.voiceRate || 1);
   $('platformLang').value = state.uiLang;
   $('uiLangSel').value = state.replyLang;
@@ -2565,16 +3320,16 @@ function openSettings() {
 function closeSettings() {
   $('settingsModal').classList.add('hidden');
   /* If Anaj was left open behind settings, gently resume the voice loop. */
-  if (anajOpen() && anajContinuous && !listening && !speaking) setTimeout(anajMicStart, 300);
+  if (anajOpen() && anajContinuous && !listening && !recording && !speaking) setTimeout(anajMicStart, 300);
 }
 function doSaveSettings() {
-  state.apiKey = ($('apiKeyInput').value || '').trim();
   state.voiceRate = parseFloat($('voiceRate').value) || 1;
   state.replyLang = $('uiLangSel').value || 'en';
+  state.listenLang = state.replyLang;
   state.uiLang = $('platformLang').value || 'en';
   state.sbUrl = ($('sbUrlInput').value || '').trim().replace(/\/+$/, '');
   state.sbKey = ($('sbKeyInput').value || '').trim();
-  saveSettings(); applyI18n(); refreshTexts(); syncLangUI();
+  saveSettings(); applyI18n(); refreshTexts(); syncLangUI(); syncListenUI();
   initSupabase();
   if (state.sb && state.user) sbPushUser();
   closeSettings();
@@ -2671,17 +3426,14 @@ function bindEvents() {
   $('orbFab').onclick = openAnaj;
   $('anajClose').onclick = closeAnaj;
   $('anajLoop').onclick = toggleAnajLoop;
-  $('listenHi').onclick = function () { setListenLang('hi'); };
-  $('listenEn').onclick = function () { setListenLang('en'); };
+  $('anajMicBtn').onclick = toggleAnajMic;
+  $('anajLangRow').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-listen]');
+    if (b) setListenLang(b.getAttribute('data-listen'));
+  });
   $('anajSend').onclick = function () { const v = $('anajText').value.trim(); if (v) { $('anajText').value = ''; handleAnaj(v); } };
   $('anajText').addEventListener('keydown', function (e) { if (e.key === 'Enter') { const v = this.value.trim(); if (v) { this.value = ''; handleAnaj(v); } } });
   $('anajChips').addEventListener('click', function (e) { const b = e.target.closest('[data-chip]'); if (b) handleAnaj(b.getAttribute('data-chip')); });
-  $('orbPills').addEventListener('click', function (e) {
-    const b = e.target.closest('[data-demo]'); if (!b) return;
-    const cmd = b.getAttribute('data-demo');
-    if (!anajOpen()) openAnaj();
-    setTimeout(function () { handleAnaj(cmd); }, 180);
-  });
 
   document.addEventListener('click', function (e) {
     const l = e.target.closest('.listen'); if (l) { say(l.getAttribute('data-say') || ''); return; }
