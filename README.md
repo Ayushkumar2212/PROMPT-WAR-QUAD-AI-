@@ -10,8 +10,6 @@ An ultra-lightweight, mobile-first, offline-first **single-file PWA** that prote
 ![CSS3](https://img.shields.io/badge/CSS3-Vanilla-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![PWA](https://img.shields.io/badge/PWA-ready-5A0FC8)
-![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=node.js&logoColor=white)
-![REST API](https://img.shields.io/badge/REST-API-005571)
 ![Supabase](https://img.shields.io/badge/Supabase-Cloud%20Sync-3ECF8E?logo=supabase&logoColor=white)
 ![Offline](https://img.shields.io/badge/Offline-First-success)
 ![License](https://img.shields.io/badge/License-MIT-blue)
@@ -44,7 +42,6 @@ An ultra-lightweight, mobile-first, offline-first **single-file PWA** that prote
 | 10 | 🗂️ **Digital Document Vault** | Store & preview Aadhaar, ABHA, LPC, KCC documents as Base64 — 100% offline. |
 | 11 | ☁️ **Supabase Cloud Sync** | Optional offline-first cloud backup of profile, vault, lists & scans. Auto-sync when online, restore on any device. |
 | 12 | 🌐 **Multilingual UI** | English · हिंदी · भोजपुरी · मैथिली · मगही · अंगिका |
-| 13 | 🖥️ **Backend + REST API + Mock DB** | A zero-dependency Node.js server (`server.js`) serves the app and a full REST API, backed by a file-based mock database (`db.json`). A frontend client (`api.js`) exposes it as `window.FasalAPI`. |
 
 ---
 
@@ -139,89 +136,30 @@ flowchart LR
 | Voice | Web Speech API — `SpeechRecognition` + `speechSynthesis` |
 | AI (optional) | Google Gemini `gemini-2.5-flash` (REST via `fetch` + AbortController) |
 | Cloud (optional) | Supabase (`@supabase/supabase-js` v2, REST) |
-| Backend (optional) | Node.js `http` module — zero dependencies (`server.js`) |
-| API | REST/JSON (`/api/*`) + `window.FasalAPI` client (`api.js`) |
-| Mock Database | `db.json` (file-backed; read/written by the backend) |
-| Storage | `localStorage` (offline-first) + Supabase `farmers` table + `db.json` |
+| Storage | `localStorage` (offline-first) + Supabase `farmers` table |
 | Fonts | Noto Sans Devanagari (Google Fonts) |
 
 ---
 
 ## 🚀 Getting Started (Run Locally)
 
-**Option A — with the built-in backend (recommended, zero install):**
+No install, no build — it's a single file.
 
 ```bash
 # 1. Clone
 git clone https://github.com/Ayushkumar2212/PROMPT-WAR-QUAD-AI-.git
 cd "PROMPT-WAR-QUAD-AI-"
 
-# 2. Start the Node backend (serves app + REST API, no dependencies)
-npm start          # or:  node server.js
+# 2. Serve locally (any static server)
+py -m http.server 8080        # Windows
+#   or
+python3 -m http.server 8080   # macOS / Linux
 
 # 3. Open
 #    http://localhost:8080/
 ```
 
-**Option B — static only (no Node):**
-
-```bash
-py -m http.server 8080        # Windows
-#   or
-python3 -m http.server 8080   # macOS / Linux
-#  http://localhost:8080/
-```
-
 > Tip: open in **Chrome / Edge** for full voice support (microphone + speech). A hard refresh is `Ctrl + Shift + R`.
-> The frontend works without the backend too — it is fully offline-first; the backend only adds the REST API.
-
----
-
-## 🖥️ Backend & REST API
-
-`server.js` is a **zero-dependency** Node.js HTTP server that serves the static app and exposes a JSON REST API backed by the mock database `db.json`.
-
-```bash
-npm start                 # runs: node server.js  (default port 8080)
-PORT=8090 node server.js  # custom port
-```
-
-### Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/health` | Health check + farmer count |
-| `GET` | `/api/meta` | App metadata |
-| `GET` | `/api/districts` · `/api/blocks` | Districts & blocks |
-| `GET` | `/api/crops` | Supported crops |
-| `GET` | `/api/mrp` | Fertilizer MRP + black-market markups |
-| `GET` | `/api/sellers` · `/api/schemes` · `/api/scan-presets` | Sellers, govt schemes, scanner presets |
-| `POST` | `/api/plan` | Server-side seed/fertilizer plan + savings (mirrors the app's planner) |
-| `POST` | `/api/scan/check` | Server-side price & authenticity check |
-| `GET` | `/api/farmers` | List all farmers |
-| `GET` | `/api/farmers/:id` | Get one farmer |
-| `POST` / `PUT` | `/api/farmers` · `/api/farmers/:id` | Create / upsert a farmer (writes to `db.json`) |
-| `DELETE` | `/api/farmers/:id` | Delete a farmer |
-
-### Example
-
-```bash
-curl -X POST http://localhost:8080/api/plan \
-  -H "Content-Type: application/json" \
-  -d '{"district":"Patna","season":"Rabi","crop":"wheat","land":15,"unit":"Kattha"}'
-# → {"kattha":15,"seeds":[...],"ferts":[...],"total":2474.04,"savings":409.26,"savingsPct":14}
-```
-
-### Frontend client (`api.js`)
-
-`api.js` exposes `window.FasalAPI` — a tiny fetch/XHR wrapper (offline-safe, never throws on the UI path):
-
-```js
-await FasalAPI.health();                                   // { ok:true, farmers:0, ... }
-await FasalAPI.plan({ district:'Patna', season:'Rabi', crop:'wheat', land:15, unit:'Kattha' });
-await FasalAPI.saveFarmer({ userId:'FR-1024', mobile:'9876543210', name:'Ramesh' });
-await FasalAPI.schemes();                                  // govt schemes list
-```
 
 ---
 
@@ -284,12 +222,7 @@ Say (or type) any of these — in **any of the 6 languages**:
 
 ```
 FASAL RAKHSHAK/
-├── index.html     # Frontend — the entire app (UI + logic + styles + data)
-├── api.js         # Frontend REST API client  → window.FasalAPI
-├── server.js      # Backend — zero-dependency Node.js static server + REST API
-├── db.json        # Mock database — districts, crops, MRP, sellers, schemes, farmers
-├── package.json   # npm scripts  (npm start → node server.js)
-├── .gitignore     # Ignore rules
+├── index.html     # The entire application (UI + logic + styles + data)
 └── README.md      # This documentation
 ```
 

@@ -1,0 +1,8 @@
+{
+  "name": "FASAL RAKSHAK",
+  "description": "Stage 01 Sourcing & Production Planning for Bihar farmers. Smart seed & fertilizer planner, input packet OCR scanner, trusted sellers, govt schemes and a digital document vault with the Anaj multilingual voice assistant.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
